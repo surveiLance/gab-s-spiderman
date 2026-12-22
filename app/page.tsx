@@ -707,6 +707,7 @@ export default function Page() {
     [toast, notify] = useState(-1);
   const finish = useCallback(() => show(false), []);
   const dialog = useRef<HTMLDialogElement>(null);
+  const main = useRef<HTMLElement>(null);
   function discover(n: number) {
     const f = read("btm-found");
     if (!f.includes(n)) {
@@ -717,10 +718,26 @@ export default function Page() {
     notify(n);
   }
   useEffect(() => {
+    let previous = "";
     function change() {
       const v = route();
+      const switchingHeroes =
+        previous.startsWith("vault-") && v.startsWith("vault-");
+      // Keep enough space below the viewport if the next biography is shorter.
+      if (main.current) {
+        main.current.style.minHeight = switchingHeroes
+          ? Math.max(
+              0,
+              innerHeight -
+                main.current.getBoundingClientRect().top -
+                (main.current.nextElementSibling?.getBoundingClientRect()
+                  .height ?? 0),
+            ) + "px"
+          : "";
+      }
+      previous = v;
       setView(v);
-      window.scrollTo(0, 0);
+      if (!switchingHeroes) window.scrollTo(0, 0);
       if (v.startsWith("story")) {
         const seen = [...new Set([...read("btm-seen"), Number(v.at(-1))])];
         save("btm-seen", seen);
@@ -834,7 +851,7 @@ export default function Page() {
               </strong>
             </div>
           </div>
-          <main key={view}>
+          <main ref={main} key={kind === "vault" ? "vault" : view}>
             {kind === "home" ? (
               <div className="home">
                 <div className="mast">
@@ -863,7 +880,7 @@ export default function Page() {
                 {kind === "story" ? (
                   <Story i={i} go={go} discover={discover} />
                 ) : kind === "vault" ? (
-                  <Vault i={i} go={go} discover={discover} />
+                  <Vault key={i} i={i} go={go} discover={discover} />
                 ) : kind === "cover" ? (
                   <CoverLab
                     resume={key === undefined}
