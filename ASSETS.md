@@ -1,6 +1,6 @@
 # Artwork manifest
 
-The five user-supplied PNG posters are stored unchanged as public/characters/{universe}/portrait.png in debut order. app/frames.ts defines their individual silhouette paths and mask centers in source pixels. app/printed.tsx renders the clipped Next.js optimized images with separate ink, color registration, hatching and halftone layers. Update the matching path and measurements when replacing a PNG poster. The second vault slot for each universe uses its supplied portrait unless a dedicated suit file exists. Eight additional suit images are framed in app/suit-art.tsx. The remaining vector studies are The Human Spider, The Black Suit, Vigilante, Wide Lenses and Homemade. Fonts are bundled from Fontsource.
+The five user-supplied PNG posters are stored unchanged as public/characters/{universe}/portrait.png in debut order. app/frames.ts defines their individual silhouette paths and mask centers in source pixels. app/printed.tsx renders the clipped Next.js optimized images with separate ink, color registration, hatching and halftone layers. Update the matching path and measurements when replacing a PNG poster. The second vault slot for each universe uses its supplied portrait unless a dedicated suit file exists. The other thirteen user-supplied suit images are framed in app/suit-art.tsx, completing all eighteen vault entries. Fonts are bundled from Fontsource.
 
 | Folder under public | File | Target size | Use |
 | --- | --- | --- | --- |
