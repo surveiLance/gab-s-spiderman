@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="175"><filter id="f"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter><path filter="url(#f)" opacity=".85" d="M0 0H175V175H0Z"/></svg>
