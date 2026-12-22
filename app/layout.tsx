@@ -22,7 +22,10 @@ function getPortraits() {
   keys.forEach((name, i) => {
     add(String(i), "characters/" + name + "/portrait");
     heroes[i].suits.forEach((_, n) =>
-      add(i + "-" + n, "suits/" + name + "/" + String(n + 1).padStart(2, "0")),
+      add(
+        i + "-" + n,
+        "cutouts/" + name + "/" + String(n + 1).padStart(2, "0"),
+      ),
     );
   });
   return files;
@@ -35,9 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <PortraitFiles value={getPortraits()}>
-          {children}
-        </PortraitFiles>
+        <PortraitFiles value={getPortraits()}>{children}</PortraitFiles>
       </body>
     </html>
   );

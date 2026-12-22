@@ -1,4 +1,4 @@
-import { SuitArt, suitFrames } from "./suit-art";
+import { SuitArt } from "./suit-art";
 import { Printed } from "./printed";
 import { frames } from "./frames";
 import { PortraitFiles } from "./portraits";
@@ -381,9 +381,7 @@ export const Portrait = memo(function Portrait({
   const [failed, setFailed] = useState("");
   const id = useId();
   if (!src || failed === src) return <PortraitArt i={i} variant={variant} />;
-  const frame = suitFrames[i + "-" + variant];
-  if (suit && frame)
-    return <SuitArt src={suit} frame={frame} onError={() => setFailed(src)} />;
+  if (suit) return <SuitArt src={suit} onError={() => setFailed(src)} />;
   if (!suit && src.endsWith("/portrait.png"))
     return <Printed i={i} src={src} onError={() => setFailed(src)} />;
   return (

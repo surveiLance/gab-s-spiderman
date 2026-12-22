@@ -1063,9 +1063,6 @@ dialog::backdrop {
   width: 25%;
   flex: none;
 }
-.suit .city {
-  filter: hue-rotate(var(--tone));
-}
 .story0 article h2 {
   color: #f5a72a;
   text-shadow: 2px 3px #4e1720;
@@ -1562,4 +1559,25 @@ dialog::backdrop {
 .suit2-3 .vault-ink {
   filter: brightness(1.6) contrast(1.03) drop-shadow(-3px 0 #19ebfc)
     drop-shadow(3px 2px #ff134e);
+}
+.get-png {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+  color: var(--accent);
+}
+.suit .city {
+  transform: none;
+}
+.vault-art {
+  animation: ink-in 0.35s ease-out both;
+}
+@keyframes ink-in {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+  }
 }

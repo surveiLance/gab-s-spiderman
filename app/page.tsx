@@ -545,12 +545,9 @@ function Vault({
         ))}
       </div>
       <div className="feature">
-        <div
-          style={{ "--tone": n * 21 + "deg" } as CSSProperties}
-          className={"scene suit suit" + i + "-" + n}
-        >
+        <div className={"scene suit suit" + i + "-" + n}>
           <City i={i} />
-          <Portrait i={i} variant={n} />
+          <Portrait key={"suit-"+n} i={i} variant={n} />
           <span className="scan" key={n} />
         </div>
         <div>
@@ -587,9 +584,17 @@ function Vault({
             </button>
           </div>
           <small>
-            {(n === 1 ? files[String(i)] : files[i + "-" + n])
-              ? "Featured artwork"
-              : "Concept art • suit studies"}
+            {files[i + "-" + n] ? (
+              <a
+                className="get-png"
+                href={files[i + "-" + n]}
+                download={s[0] + ".png"}
+              >
+                Download transparent PNG ↓
+              </a>
+            ) : (
+              "Concept art • suit studies"
+            )}
           </small>
         </div>
       </div>
