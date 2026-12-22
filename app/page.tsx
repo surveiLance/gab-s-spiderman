@@ -1,4 +1,6 @@
 "use client";
+import { PortraitFiles } from "./portraits";
+import { useContext } from "react";
 import {
   useCallback,
   useState,
@@ -520,6 +522,7 @@ function Vault({
   go: (v: string) => void;
   discover: (n: number) => void;
 }) {
+  const files = useContext(PortraitFiles);
   const [n, set] = useState(1),
     h = heroes[i],
     s = h.suits[n];
@@ -584,7 +587,9 @@ function Vault({
             </button>
           </div>
           <small>
-            {n === 1 ? "Featured artwork" : "Concept art • suit studies"}
+            {(n === 1 ? files[String(i)] : files[i + "-" + n])
+              ? "Featured artwork"
+              : "Concept art • suit studies"}
           </small>
         </div>
       </div>

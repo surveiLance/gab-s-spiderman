@@ -54,19 +54,19 @@ export const heroes: Hero[] = [
     ],
     suits: [
       [
-        "Wrestling",
+        "The Human Spider",
         "Spider-Man • 2002",
         "A painted red hood and sweats disguise Peter in the ring. The webs come from his wrists.",
         "Amazing Fantasy #15",
       ],
       [
-        "Classic",
+        "The Raimi Classic",
         "Spider-Man • 2002",
         "Raised silver webs catch the sun. A homemade identity becomes a public promise.",
         "Steve Ditko’s red and blue",
       ],
       [
-        "Black suit",
+        "The Black Suit",
         "Spider-Man 3 • 2007",
         "A living black layer amplifies strength and anger until Peter tears it away.",
         "Secret Wars #8",
@@ -170,13 +170,13 @@ export const heroes: Hero[] = [
         "Amazing Spider-Man #529",
       ],
       [
-        "Stealth",
+        "The Night Monkey",
         "Far From Home • 2019",
         "Black tactical fabric and flip-up goggles let Peter operate abroad under another identity.",
         "A visual echo of Spider-Man Noir",
       ],
       [
-        "New beginnings",
+        "A Brand New Day",
         "No Way Home • 2021",
         "Shimmering blue and stitched red mark a return to sewing, study and solitary patrols.",
         "Classic red and blue",

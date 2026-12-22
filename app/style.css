@@ -1547,3 +1547,19 @@ dialog::backdrop {
     left: 44%;
   }
 }
+.vault-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.vault-ink {
+  filter: contrast(1.08) saturate(1.18) drop-shadow(-3px 0 #19ebfc)
+    drop-shadow(3px 2px #ff134e) drop-shadow(2px 4px #080411);
+}
+.suit2-3 .vault-ink {
+  filter: brightness(1.6) contrast(1.03) drop-shadow(-3px 0 #19ebfc)
+    drop-shadow(3px 2px #ff134e);
+}
