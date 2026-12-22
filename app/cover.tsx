@@ -170,8 +170,13 @@ function draw(
   text("BEYOND THE MASK", 0, -8, 236, paper, 1100, "Bangers", 20);
   ctx.restore();
   const upgraded = d.hero === 2 && d.suit === 3;
+  const brooklyn = d.hero === 4 && d.suit === 2;
+  const centerY = upgraded ? 1010 : brooklyn ? 866 : 955;
   const scale =
-    Math.min((upgraded ? 1170 : 1550) / img.width, 1290 / img.height) * d.zoom;
+    Math.min(
+      (upgraded ? 1170 : 1550) / img.width,
+      (brooklyn ? 1040 : 1290) / img.height,
+    ) * d.zoom;
   const sw = img.width * scale,
     sh = img.height * scale;
   const cropped =
@@ -181,8 +186,8 @@ function draw(
       sw / 2 +
       d.x +
       (upgraded ? sw * 0.14 : 0) +
-      (d.hero === 4 && d.suit === 2 ? sw * 0.09 : 0),
-    top = (cropped ? 1630 - sh : (upgraded ? 1010 : 955) - sh / 2) + d.y;
+      (brooklyn ? sw * 0.09 : 0),
+    top = (cropped ? 1630 - sh : centerY - sh / 2) + d.y;
   ctx.save();
   for (const [color, x, y] of [
     [ink, 0, 15],

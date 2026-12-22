@@ -2,13 +2,14 @@ import { useId } from "react";
 
 export function SuitArt({
   src,
+  brooklyn,
   onError,
 }: {
   src: string;
+  brooklyn: boolean;
   onError: () => void;
 }) {
   const id = useId();
-  const brooklyn = src.endsWith("/miles/03.png");
   const upgraded = src.endsWith("/mcu/04.png");
   const cropped =
     /\/(raimi|amazing)\/(01|03)\.png$|\/(insomniac)\/(01|03)\.png$/.test(src);

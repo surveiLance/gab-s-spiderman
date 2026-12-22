@@ -4,7 +4,7 @@ import "@fontsource/space-grotesk/latin-500.css";
 import "./style.css";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { PortraitFiles } from "./portraits";
+import { Artwork } from "./portraits";
 import { heroes } from "./data";
 
 function getPortraits() {
@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <PortraitFiles value={getPortraits()}>{children}</PortraitFiles>
+        <Artwork files={getPortraits()}>{children}</Artwork>
       </body>
     </html>
   );
