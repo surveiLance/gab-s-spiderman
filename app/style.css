@@ -774,8 +774,15 @@ dialog::backdrop {
   box-shadow: 6px 6px var(--red);
   z-index: 9;
 }
-.symbiote main {
-  filter: grayscale(1) contrast(1.4);
+.suit.monochrome {
+  filter: grayscale(1);
+}
+.suit2-3 {
+  background: #67676d;
+  --accent: #d8d8dd;
+}
+.suit2-3 .city {
+  filter: grayscale(1) brightness(1.24);
 }
 @media (max-width: 1050px) {
   .brand span {

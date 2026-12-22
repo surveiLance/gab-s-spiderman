@@ -527,9 +527,12 @@ function Vault({
   const [n, set] = useState(1),
     h = heroes[i],
     s = h.suits[n];
-  function choose(j: number) {
+  const [monochrome, setMonochrome] = useState(false);
+  function choose(j: number, direct = false) {
     set(j);
-    if (j === 2 && [0, 3].includes(i)) discover(3);
+    const bonded = direct && j === 2 && (i === 0 || i === 3);
+    setMonochrome(bonded);
+    if (bonded) discover(3);
   }
   return (
     <section className="vault" style={css(i)}>
@@ -546,7 +549,9 @@ function Vault({
         ))}
       </div>
       <div className="feature">
-        <div className={"scene suit suit" + i + "-" + n}>
+        <div
+          className={`scene suit suit${i}-${n}${monochrome ? " monochrome" : ""}`}
+        >
           <City i={i} />
           <Portrait key={"suit-" + n} i={i} variant={n} />
           <span className="scan" key={n} />
@@ -572,7 +577,7 @@ function Vault({
                 key={j}
                 aria-label={v[0]}
                 aria-pressed={j === n}
-                onClick={() => choose(j)}
+                onClick={() => choose(j, true)}
               >
                 0{j + 1}
               </button>
@@ -742,7 +747,6 @@ export default function Page() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={toast === 3 ? "symbiote" : ""}
         onPointerMove={(e) => {
           e.currentTarget.style.setProperty(
             "--x",
