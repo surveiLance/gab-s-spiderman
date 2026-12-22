@@ -51,7 +51,7 @@ const { chromium } = require("playwright"),
       await p.getByLabel("Next suit").click();
       await p.getByLabel("Previous suit").click();
     }
-    await p.locator("nav button").last().click();
+    await p.getByRole("button", { name: "Compare", exact: true }).click();
     await p.locator("select").last().selectOption("0");
     await p.locator(".toast").filter({ hasText: "Two of a kind" }).waitFor();
     const reduced = await b.newPage({

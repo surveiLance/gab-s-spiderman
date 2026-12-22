@@ -19,7 +19,7 @@ const { chromium } = require("playwright"),
       await p.screenshot({ path: "/tmp/r" + j + ".jpg" });
     }
     await p.locator(".intro").waitFor({ state: "detached" });
-    await p.locator("nav button").last().click();
+    await p.getByRole("button", { name: "Compare", exact: true }).click();
     await p.waitForSelector(".award svg");
     await p.screenshot({ path: "/tmp/result.jpg" });
     await p.getByText("Rematch").click();

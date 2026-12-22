@@ -1581,3 +1581,248 @@ dialog::backdrop {
     clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
   }
 }
+nav {
+  gap: clamp(14px, 2.1vw, 38px);
+  white-space: nowrap;
+}
+.make-cover {
+  display: flex;
+  margin: 16px 0 9px;
+}
+.pageTurn {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+  visibility: hidden;
+  animation: turnVisible 0.64s both;
+}
+.pageTurn > div {
+  position: absolute;
+  inset: -12%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(#15121a88 1.5px, transparent 2px) 0 0/8px 8px,
+    repeating-conic-gradient(from 17deg, #ff253f 0 6deg, #ed102e 6deg 8deg);
+  border-inline: 12px solid #100b16;
+  box-shadow:
+    0 0 0 9px var(--paper),
+    0 0 0 24px var(--ink);
+  animation: flipPage 0.64s cubic-bezier(0.75, 0, 0.17, 1) both;
+}
+.pageTurn strong {
+  font: 400 clamp(85px, 14vw, 230px) var(--display);
+  transform: skew(9deg) rotate(-10deg);
+  text-shadow:
+    6px 7px #070714,
+    -6px -4px #13cbe9;
+  -webkit-text-stroke: 9px #0a0712;
+  paint-order: stroke;
+}
+@keyframes turnVisible {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes flipPage {
+  0% {
+    transform: skew(-9deg) translateX(-125%);
+  }
+  41% {
+    transform: skew(-9deg) translateX(-3%);
+  }
+  59% {
+    transform: skew(-9deg) translateX(3%);
+  }
+  100% {
+    transform: skew(-9deg) translateX(125%);
+  }
+}
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+  padding-top: 15px;
+  text-align: left;
+  max-width: 1250px;
+}
+.press {
+  display: grid;
+  justify-items: center;
+  padding: 20px 14px 8px;
+  position: relative;
+}
+.press:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--accent) 1.3px, transparent 1.6px) 0 0/7px
+    7px;
+  mask-image: radial-gradient(black, transparent 76%);
+  z-index: -1;
+}
+.press canvas {
+  width: min(100%, 47vh);
+  height: auto;
+  box-shadow:
+    5px 6px var(--paper),
+    11px 12px #16151a,
+    14px 15px var(--accent);
+  border: 2px solid var(--paper);
+  transform: rotate(-2deg);
+  touch-action: none;
+  cursor: grab;
+}
+.press canvas:active {
+  cursor: grabbing;
+}
+.press small {
+  margin-top: 34px;
+  color: #c5c5ce;
+}
+.labTitle,
+.zoom,
+.inks,
+.editor .action,
+.zoom label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.editor {
+  display: grid;
+  gap: 21px;
+  min-width: 0;
+}
+.labTitle h1 {
+  font-size: clamp(55px, 6.2vw, 104px);
+  transform: rotate(-4deg);
+  text-shadow: 3px 4px #ac112b;
+}
+.labTitle button,
+.zoom button {
+  color: var(--accent);
+  padding: 9px;
+  border: 1px solid #fff6;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.editor :is(label, legend) {
+  font: 700 16px var(--cond);
+  color: #e7e1d8;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  min-width: 0;
+}
+.editor fieldset {
+  min-width: 0;
+}
+.editor :is(input:not([type]), select) {
+  display: block;
+  background: #1a1822;
+  border: 1px solid #ffffff48;
+  padding: 12px 10px;
+  width: 100%;
+  border-radius: 0;
+  color: white;
+  letter-spacing: 0;
+  font: 500 16px "Space Grotesk";
+  text-transform: none;
+}
+.editor :is(input:not([type]), select, .tabs, .inks) {
+  margin-top: 7px;
+}
+.editor .tabs {
+  flex-wrap: nowrap;
+}
+.editor .tabs button {
+  flex: 1;
+  padding: 12px 4px;
+  white-space: nowrap;
+}
+.inks {
+  justify-content: flex-start;
+}
+.inks button {
+  height: 36px;
+  flex: 1;
+  transform: skew(-7deg);
+  color: #080711;
+}
+.inks button[aria-pressed="true"] {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.zoom label {
+  flex: 1;
+}
+.zoom input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+.editor .action {
+  justify-content: center;
+  font-size: 20px;
+  padding: 16px;
+  margin-top: 0;
+}
+.editor .action small {
+  font-size: 13px;
+}
+.editor .action:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+@media (max-width: 800px) {
+  nav {
+    width: 95%;
+    gap: 0;
+    justify-content: space-evenly;
+  }
+  nav button {
+    font-size: clamp(12px, 3.8vw, 16px);
+    letter-spacing: 0.055em;
+  }
+  .lab {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 550px;
+    padding-top: 0;
+  }
+  .press canvas {
+    width: min(73%, 40svh);
+  }
+  .editor {
+    gap: 16px;
+  }
+  .editor .action {
+    font-size: 17px;
+  }
+  .editor .tabs button {
+    font-size: 13px;
+  }
+  .editor :is(input:not([type]), select) {
+    font-size: 15px;
+    padding-inline: 6px;
+  }
+  .labTitle h1 {
+    font-size: 14vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pageTurn {
+    display: none;
+  }
+}

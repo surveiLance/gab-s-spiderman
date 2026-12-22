@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { Portrait, Spider, City } from "./art";
 import { heroes, categories } from "./data";
+import { CoverLab } from "./cover";
 import { Verdict } from "./verdict";
 
 const css = (i: number) =>
@@ -547,7 +548,7 @@ function Vault({
       <div className="feature">
         <div className={"scene suit suit" + i + "-" + n}>
           <City i={i} />
-          <Portrait key={"suit-"+n} i={i} variant={n} />
+          <Portrait key={"suit-" + n} i={i} variant={n} />
           <span className="scan" key={n} />
         </div>
         <div>
@@ -583,6 +584,12 @@ function Vault({
               <ChevronRight />
             </button>
           </div>
+          <button
+            className="action make-cover"
+            onClick={() => go("cover-" + i + "-" + n)}
+          >
+            Make a cover <ArrowUpRight size={18} />
+          </button>
           <small>
             {files[i + "-" + n] ? (
               <a
@@ -656,10 +663,20 @@ function save(key: string, data: number[]) {
     localStorage.setItem(key, JSON.stringify(data));
   } catch {}
 }
+const tabs = [
+  ["home", "Multiverse"],
+  ["vault-0", "Suit Vault"],
+  ["compare", "Compare"],
+  ["cover", "Cover Lab"],
+] as const;
 function route() {
+  const custom = location.hash.match(/^#cover-([0-4])-([0-4])$/);
+  if (custom && heroes[+custom[1]].suits[+custom[2]])
+    return location.hash.slice(1);
   return (
-    location.hash.slice(1).match(/^(story-[0-4]|vault-[0-4]|compare)$/)?.[0] ||
-    "home"
+    location.hash
+      .slice(1)
+      .match(/^(story-[0-4]|vault-[0-4]|compare|cover)$/)?.[0] || "home"
   );
 }
 export default function Page() {
@@ -720,7 +737,7 @@ export default function Page() {
   function go(v: string) {
     location.hash = v;
   }
-  const [kind, key] = view.split("-"),
+  const [kind, key, costume] = view.split("-"),
     i = Number(key);
   return (
     <MotionConfig reducedMotion="user">
@@ -750,15 +767,13 @@ export default function Page() {
               </span>
             </button>
             <nav>
-              {["Multiverse", "Suit Vault", "Compare"].map((t, j) => (
+              {tabs.map(([path, t], j) => (
                 <button
                   key={j}
                   aria-current={
-                    kind === ["home", "vault", "compare"][j]
-                      ? "page"
-                      : undefined
+                    kind === path.split("-")[0] ? "page" : undefined
                   }
-                  onClick={() => go(["home", "vault-0", "compare"][j])}
+                  onClick={() => go(path)}
                 >
                   {t}
                 </button>
@@ -784,6 +799,21 @@ export default function Page() {
               </button>
             </div>
           </header>
+          <div key={"turn-" + kind} className="pageTurn" aria-hidden="true">
+            <div>
+              <strong>
+                {kind === "story"
+                  ? "THWIP!"
+                  : kind === "vault"
+                    ? "SNAP!"
+                    : kind === "cover"
+                      ? "INK!"
+                      : kind === "compare"
+                        ? "VS!"
+                        : "WHOOSH!"}
+              </strong>
+            </div>
+          </div>
           <main key={view}>
             {kind === "home" ? (
               <div className="home">
@@ -807,7 +837,6 @@ export default function Page() {
               </div>
             ) : (
               <>
-                <div className="wipe" />
                 <button className="back" onClick={() => go("home")}>
                   <ArrowLeft size={17} /> Multiverse
                 </button>
@@ -815,6 +844,12 @@ export default function Page() {
                   <Story i={i} go={go} discover={discover} />
                 ) : kind === "vault" ? (
                   <Vault i={i} go={go} discover={discover} />
+                ) : kind === "cover" ? (
+                  <CoverLab
+                    resume={key === undefined}
+                    hero={key === undefined ? 4 : i}
+                    suit={costume === undefined ? 1 : Number(costume)}
+                  />
                 ) : (
                   <Compare discover={discover} />
                 )}
