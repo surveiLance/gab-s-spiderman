@@ -169,12 +169,20 @@ function draw(
   text("BEYOND THE MASK", 10, 16, 236, ink, 1100, "Bangers", 28);
   text("BEYOND THE MASK", 0, -8, 236, paper, 1100, "Bangers", 20);
   ctx.restore();
-  const scale = Math.min(1550 / img.width, 1290 / img.height) * d.zoom;
+  const upgraded = d.hero === 2 && d.suit === 3;
+  const scale =
+    Math.min((upgraded ? 1170 : 1550) / img.width, 1290 / img.height) * d.zoom;
   const sw = img.width * scale,
     sh = img.height * scale;
-  const cropped = (d.hero < 2 && d.suit !== 1) || (d.hero >= 3 && d.suit === 2);
-  const left = 600 - sw / 2 + d.x,
-    top = (cropped ? 1630 - sh : 955 - sh / 2) + d.y;
+  const cropped =
+    (d.hero < 2 && d.suit !== 1) || (d.hero === 3 && [0, 2].includes(d.suit));
+  const left =
+      600 -
+      sw / 2 +
+      d.x +
+      (upgraded ? sw * 0.14 : 0) +
+      (d.hero === 4 && d.suit === 2 ? sw * 0.09 : 0),
+    top = (cropped ? 1630 - sh : (upgraded ? 1010 : 955) - sh / 2) + d.y;
   ctx.save();
   for (const [color, x, y] of [
     [ink, 0, 15],
@@ -238,9 +246,10 @@ function draw(
 
 function restore(hero: number, suit: number, resume: boolean) {
   try {
-    const saved: Design = JSON.parse(
+    const saved: Design & { version?: number } = JSON.parse(
       sessionStorage.getItem("btm-cover") || "null",
     );
+    if (saved?.hero === 2 && !saved.version && saved.suit >= 3) saved.suit++;
     if (
       saved &&
       (resume || (saved.hero === hero && saved.suit === suit)) &&
@@ -270,7 +279,7 @@ export function CoverLab({
   );
   useEffect(() => {
     try {
-      sessionStorage.setItem("btm-cover", JSON.stringify(d));
+      sessionStorage.setItem("btm-cover", JSON.stringify({ ...d, version: 2 }));
     } catch {}
   }, [d]);
   const files = useContext(PortraitFiles);

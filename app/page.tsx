@@ -514,6 +514,22 @@ function Story({
     </section>
   );
 }
+// Unlisted suits retain their universe's original print color.
+const suitSkies: Record<string, string> = {
+  "The Human Spider": "#348bff",
+  "The Black Suit": "#9371ce",
+  Vigilante: "#ffda30",
+  "Wide lenses": "#ff3544",
+  Homemade: "#050509",
+  "Iron Spider": "#ffda30",
+  "Upgraded Suit": "#3beb72",
+  "A Brand New Day": "#348bff",
+  Classic: "#4da2ff",
+  Symbiote: "#9197a6",
+  "Advanced 2.0": "#ff4358",
+  "Store costume": "#ffef9e",
+  Brooklyn: "#17ecf6",
+};
 function Vault({
   i,
   go,
@@ -552,7 +568,7 @@ function Vault({
         <div
           className={`scene suit suit${i}-${n}${monochrome ? " monochrome" : ""}`}
         >
-          <City i={i} />
+          <City i={i} sky={suitSkies[s[0]]} />
           <Portrait key={"suit-" + n} i={i} variant={n} />
           <span className="scan" key={n} />
         </div>

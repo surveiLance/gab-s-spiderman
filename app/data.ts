@@ -170,6 +170,12 @@ export const heroes: Hero[] = [
         "Amazing Spider-Man #529",
       ],
       [
+        "Upgraded Suit",
+        "Far From Home • 2019",
+        "Peter designs a red and black suit aboard Happy’s jet. Web wings help him navigate London as he takes on Mysterio’s drones.",
+        "A nod to the black shading and underarm webs in Amazing Fantasy #15",
+      ],
+      [
         "The Night Monkey",
         "Far From Home • 2019",
         "Black tactical fabric and flip-up goggles let Peter operate abroad under another identity.",

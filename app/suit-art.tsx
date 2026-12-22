@@ -8,8 +8,10 @@ export function SuitArt({
   onError: () => void;
 }) {
   const id = useId();
+  const brooklyn = src.endsWith("/miles/03.png");
+  const upgraded = src.endsWith("/mcu/04.png");
   const cropped =
-    /\/(raimi|amazing)\/(01|03)\.png$|\/(insomniac|miles)\/03\.png$/.test(src);
+    /\/(raimi|amazing)\/(01|03)\.png$|\/(insomniac)\/(01|03)\.png$/.test(src);
   return (
     <svg className="vault-art" aria-hidden>
       <defs>
@@ -31,9 +33,9 @@ export function SuitArt({
           id={id + "photo"}
           href={src}
           onError={onError}
-          x="3%"
-          width="94%"
-          y="7%"
+          x={upgraded ? "12%" : brooklyn ? "15%" : "3%"}
+          width={upgraded ? "84%" : "94%"}
+          y={brooklyn ? "4%" : "7%"}
           height={cropped ? "95%" : "85%"}
           preserveAspectRatio={cropped ? "xMidYMax meet" : "xMidYMid meet"}
         />

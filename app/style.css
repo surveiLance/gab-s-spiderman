@@ -777,11 +777,11 @@ dialog::backdrop {
 .suit.monochrome {
   filter: grayscale(1);
 }
-.suit2-3 {
+.suit2-4 {
   background: #67676d;
   --accent: #d8d8dd;
 }
-.suit2-3 .city {
+.suit2-4 .city {
   filter: grayscale(1) brightness(1.24);
 }
 @media (max-width: 1050px) {
@@ -1563,7 +1563,7 @@ dialog::backdrop {
   filter: contrast(1.08) saturate(1.18) drop-shadow(-3px 0 #19ebfc)
     drop-shadow(3px 2px #ff134e) drop-shadow(2px 4px #080411);
 }
-.suit2-3 .vault-ink {
+.suit2-4 .vault-ink {
   filter: brightness(1.6) contrast(1.03) drop-shadow(-3px 0 #19ebfc)
     drop-shadow(3px 2px #ff134e);
 }
@@ -1832,4 +1832,14 @@ nav {
   .pageTurn {
     display: none;
   }
+}
+.vault .feature .tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  max-width: 440px;
+}
+.vault .feature .tabs button {
+  padding-inline: 0;
+  min-height: 44px;
 }

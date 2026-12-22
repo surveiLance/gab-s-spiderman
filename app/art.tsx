@@ -18,7 +18,8 @@ export function Spider({ color = "currentColor" }: { color?: string }) {
     </svg>
   );
 }
-function CityArt({ i }: { i: number }) {
+function CityArt({ i, sky = colors[i] }: { i: number; sky?: string }) {
+  const night = sky === "#050509";
   return (
     <svg
       aria-hidden
@@ -26,12 +27,12 @@ function CityArt({ i }: { i: number }) {
       preserveAspectRatio="none"
       className="city"
     >
-      <rect width="400" height="700" fill={colors[i]} />
+      <rect width="400" height="700" fill={sky} />
       {Array.from({ length: 60 }, (_, j) => (
         <path
           key={j}
           fill={j % 2 ? "#fff" : "#131122"}
-          opacity={j % 4 ? 0.17 : 0.55}
+          opacity={night ? (j % 4 ? 0.045 : 0.13) : j % 4 ? 0.17 : 0.55}
           transform={"rotate(" + j * 6 + " 200 320)"}
           d={
             "M200 -200l" +
@@ -54,14 +55,14 @@ function CityArt({ i }: { i: number }) {
             (j % 2 ? 9 : -11) +
             ")"
           }
-          fill={ink}
+          fill={night ? "#343746" : ink}
           opacity={j < 8 ? 0.32 : 0.82}
         >
           <path d="M0 600V0H10V-13H21L23 -65 25 -13H35V0H48V600Z" />
           {Array.from({ length: 24 }, (_, n) => (
             <path
               key={n}
-              stroke={colors[i]}
+              stroke={night ? "#bbc2d2" : sky}
               strokeWidth="6"
               strokeDasharray="4 3 6 9"
               d={"M4 " + (10 + n * 12) + "h40"}
@@ -86,7 +87,7 @@ function PortraitArt({
   const dark =
     (i === 4 && variant !== 0) ||
     (i === 0 && variant === 2) ||
-    (i === 2 && variant === 3) ||
+    (i === 2 && variant === 4) ||
     (i === 3 && variant === 2);
   const light = colors[i],
     red = dark ? "#282541" : i === 1 ? "#ec112f" : "#ff2935",
