@@ -617,7 +617,7 @@ function Vault({
   discover: (n: number) => void;
 }) {
   const files = useContext(PortraitFiles);
-  const [n, set] = useState(1),
+  const [n, set] = useState(0),
     h = heroes[i],
     s = h.suits[n];
   const [monochrome, setMonochrome] = useState(false);
@@ -635,7 +635,7 @@ function Vault({
           <button
             key={j}
             aria-pressed={j === i}
-            onClick={() => go("vault-" + j)}
+            onClick={() => (j === i ? choose(0) : go("vault-" + j))}
           >
             {label(j)}
           </button>

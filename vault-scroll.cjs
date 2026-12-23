@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
         hasTouch: width === 390,
       });
       await p.goto("http://localhost:3000/#vault-0");
-      await p.locator(".vault").waitFor({ timeout: 8000 });
+      await p.locator(".suit0-0").waitFor({ timeout: 8000 });
       await p.evaluate(() => document.fonts.ready);
       const y = await p.evaluate(() => {
         window.scrollTo(
@@ -31,7 +31,7 @@ const assert = require("node:assert/strict");
           .locator(".vault>.tabs button")
           .nth(j)
           [width === 390 ? "tap" : "click"]();
-        await p.locator(".suit" + j + "-1").waitFor();
+        await p.locator(".suit" + j + "-0").waitFor();
         await p.waitForTimeout(200);
         assert.equal(await p.evaluate(() => scrollY), y);
       }
