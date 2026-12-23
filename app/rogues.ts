@@ -129,9 +129,18 @@ export const rogues: Rogue[][] = [
       "Ned snags the gauntlet with a spare web-shooter just as Schultz winds up for another hit. Peter takes the opening and leaves Schultz webbed to a school bus while he goes after Toomes.",
     ],
     [
+      "Thanos",
+      "The Mad Titan",
+      { hex: "#6A329F", name: "Titan Royal Purple" },
+      "Thanos believes that wiping out half of all life will spare other worlds the fate of his home planet, Titan. He seeks the six Infinity Stones so he can carry out that plan with a single snap of his armored fingers.",
+      "Thanos first appears in the mid-credits scene of The Avengers (2012), where he learns that Earth’s heroes have repelled the Chitauri invasion. By Avengers: Infinity War (2018), he is collecting the Stones himself, and Peter Parker boards an alien ship to help protect the Time Stone.",
+      "On Titan, Peter strikes through Doctor Strange’s portals and helps Tony Stark pry the Infinity Gauntlet off Thanos while Mantis holds him in a trance. Star-Lord breaks the team’s hold just as Peter pulls the glove loose, and Thanos snatches it back. Peter later turns to catching his falling teammates as Thanos tears apart a nearby moon.",
+      "Thanos completes the Gauntlet in Wakanda, and Peter turns to dust in Tony’s arms. In Avengers: Endgame (2019), Thor kills Thanos after learning that he destroyed the Stones. Five years later, Hulk brings Peter back, and Tony sacrifices his life to erase an earlier version of Thanos and his army.",
+    ],
+    [
       "Mysterio",
       "Quentin Beck",
-      { hex: "#6A329F", name: "Illusion Cape Royal Purple" },
+      { hex: "#A41B55", name: "Illusion Cape Magenta" },
       "Quentin Beck is a former Stark employee who wants the world to recognize him as its next great superhero. His crew combines holographic projections with armed drones so that imaginary monsters leave real destruction behind.",
       "In Spider-Man: Far From Home (2019), Beck appears in Mexico as a warrior battling an enormous creature. He wins Peter’s trust in Europe with a story about losing his family on another Earth, then persuades him to hand over Stark’s drone network.",
       "Outside Berlin, Beck traps Peter inside layers of illusion and steers him into the path of a train. On Tower Bridge, Peter trusts his spider-sense to dismantle the drones and catch Beck’s concealed pistol at close range.",
@@ -158,7 +167,7 @@ export const rogues: Rogue[][] = [
     [
       "Electro",
       "Max Dillon",
-      { hex: "#00A8FF", name: "High-Voltage Electric Blue" },
+      { hex: "#FFEA00", name: "Arc Reactor Yellow" },
       "Max Dillon arrives as living electricity from the universe of Andrew Garfield’s Spider-Man. Energy in this world restores his human appearance, and the prospect of an even greater supply gives him a reason to stay.",
       "In Spider-Man: No Way Home (2021), Peter finds Max feeding on power lines outside the city. Once disconnected from the grid, Max remembers the overload that brought him here and agrees to hear Peter’s plan.",
       "Sandman helps Peter cut Max off from the transmission towers. Max later tears away his unfinished cure and takes an arc reactor, using its energy to batter all three Spider-Men at the Statue of Liberty.",

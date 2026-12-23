@@ -70,6 +70,12 @@
 * **FIGHT SCENE/S:** Brice blasts Peter away from the weapons sale, kicking off a chase through the neighborhood. On homecoming night, Schultz ambushes Peter outside school and sends him crashing into a line of buses before he can get his mask on.
 * **DEFEAT:** Ned snags the gauntlet with a spare web-shooter just as Schultz winds up for another hit. Peter takes the opening and leaves Schultz webbed to a school bus while he goes after Toomes.
 
+### Thanos (The Mad Titan)
+* **INTRO:** Thanos believes that wiping out half of all life will spare other worlds the fate of his home planet, Titan. He seeks the six Infinity Stones so he can carry out that plan with a single snap of his armored fingers.
+* **FIRST APPEARANCE:** Thanos first appears in the mid-credits scene of The Avengers (2012), where he learns that Earth’s heroes have repelled the Chitauri invasion. By Avengers: Infinity War (2018), he is collecting the Stones himself, and Peter Parker boards an alien ship to help protect the Time Stone.
+* **FIGHT SCENE/S:** On Titan, Peter strikes through Doctor Strange’s portals and helps Tony Stark pry the Infinity Gauntlet off Thanos while Mantis holds him in a trance. Star-Lord breaks the team’s hold just as Peter pulls the glove loose, and Thanos snatches it back. Peter later turns to catching his falling teammates as Thanos tears apart a nearby moon.
+* **DEFEAT:** Thanos completes the Gauntlet in Wakanda, and Peter turns to dust in Tony’s arms. In Avengers: Endgame (2019), Thor kills Thanos after learning that he destroyed the Stones. Five years later, Hulk brings Peter back, and Tony sacrifices his life to erase an earlier version of Thanos and his army.
+
 ### Mysterio (Quentin Beck)
 * **INTRO:** Quentin Beck is a former Stark employee who wants the world to recognize him as its next great superhero. His crew combines holographic projections with armed drones so that imaginary monsters leave real destruction behind.
 * **FIRST APPEARANCE:** In Spider-Man: Far From Home (2019), Beck appears in Mexico as a warrior battling an enormous creature. He wins Peter’s trust in Europe with a story about losing his family on another Earth, then persuades him to hand over Stark’s drone network.

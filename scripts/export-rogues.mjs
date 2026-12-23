@@ -4,7 +4,7 @@ import { rogues, fields, versions } from "../app/rogues.ts";
 
 assert.deepEqual(
   rogues.map((group) => group.length),
-  [5, 4, 8, 11, 6],
+  [5, 4, 9, 11, 6],
 );
 const text = rogues
   .map((group, i) => {
