@@ -46,7 +46,7 @@ const { chromium } = require("playwright"),
       await p.locator(".home").waitFor();
     }
     assert.equal(await p.getByLabel("Open collection").innerText(), "1/5");
-    await p.getByLabel("Beyond the Mask home").click();
+    await p.getByLabel("THWIP home").click();
     await p.reload();
     await p.getByLabel("Open collection").click();
     await p

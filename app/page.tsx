@@ -262,7 +262,8 @@ function Intro({ close }: { close: () => void }) {
         ))}
       </div>
       <div className="introTitle">
-        <span>Beyond</span> <span>the</span> <span>Mask</span>
+        <span>TH</span>
+        <span>WIP</span>
       </div>
       <button className="skip" onClick={close}>
         Skip intro <FastForward size={16} />
@@ -875,13 +876,11 @@ export default function Page() {
           <header>
             <button
               className="brand"
-              aria-label="Beyond the Mask home"
+              aria-label="THWIP home"
               onClick={() => (view === "home" ? discover(1) : go("home"))}
             >
               <Spider />
-              <span>
-                Beyond <em>the Mask</em>
-              </span>
+              <span>THWIP</span>
             </button>
             <nav>
               {tabs.map(([path, t], j) => (
@@ -923,7 +922,7 @@ export default function Page() {
                   <Web />
                   <Web />
                   <h1>
-                    Beyond <span>the</span> <em>Mask</em>
+                    TH<em>WIP</em>
                   </h1>
                   <p>
                     Five universes. Five stories. <strong>One legacy.</strong>
@@ -959,8 +958,8 @@ export default function Page() {
             )}
           </main>
           <footer>
-            Beyond the Mask • Unofficial fan project. Unaffiliated with Marvel,
-            Sony or Insomniac Games.
+            THWIP • Unofficial fan project. Unaffiliated with Marvel, Sony or
+            Insomniac Games.
           </footer>
           <dialog ref={dialog}>
             <button aria-label="Close" onClick={() => dialog.current?.close()}>

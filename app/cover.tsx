@@ -155,7 +155,7 @@ function draw(
   // Printed masthead
   block(0, 0, w, 90, ink);
   text(
-    "BEYOND THE MASK     /     FAN EDITION                                       NEW YORK CITY",
+    "THWIP     /     FAN EDITION                                       NEW YORK CITY",
     600,
     60,
     42,
@@ -166,8 +166,8 @@ function draw(
   ctx.save();
   ctx.translate(600, 345);
   ctx.rotate(-0.067);
-  text("BEYOND THE MASK", 10, 16, 236, ink, 1100, "Bangers", 28);
-  text("BEYOND THE MASK", 0, -8, 236, paper, 1100, "Bangers", 20);
+  text("THWIP", 10, 16, 300, ink, 1100, "Bangers", 28);
+  text("THWIP", 0, -8, 300, paper, 1100, "Bangers", 20);
   ctx.restore();
   const upgraded = d.hero === 2 && d.suit === 3;
   const brooklyn = d.hero === 4 && d.suit === 2;
@@ -337,7 +337,7 @@ export function CoverLab({
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download =
-        "Beyond-the-Mask-" +
+        "THWIP-" +
         heroes[d.hero].suits[d.suit][0].replaceAll(" ", "-") +
         ".png";
       a.click();

@@ -190,7 +190,7 @@ export const heroes: Hero[] = [
     ],
   },
   {
-    title: "The Experienced",
+    title: "The Unbreakable",
     name: "Yuri Lowenthal",
     year: 2018,
     world: "Insomniac Games",

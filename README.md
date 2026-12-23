@@ -1,4 +1,4 @@
-# Beyond the Mask
+# THWIP
 
 An unofficial Spider-Man fan anthology with spoilers through Across the Spider-Verse and Marvel’s Spider-Man 2. The appearance lists are curated, not exhaustive.
 
