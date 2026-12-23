@@ -170,23 +170,18 @@ function draw(
   text("THWIP", 0, -8, 300, paper, 1100, "Bangers", 20);
   ctx.restore();
   const upgraded = d.hero === 2 && d.suit === 3;
-  const brooklyn = d.hero === 4 && d.suit === 2;
-  const centerY = upgraded ? 1010 : brooklyn ? 866 : 955;
+  const wide = (d.hero === 4 && d.suit === 2) || (d.hero === 2 && d.suit === 1);
+  const centerY = upgraded ? 1010 : wide ? 920 : 955;
   const scale =
     Math.min(
-      (upgraded ? 1170 : 1550) / img.width,
-      (brooklyn ? 1040 : 1290) / img.height,
+      (wide ? 1100 : upgraded ? 1170 : 1550) / img.width,
+      1290 / img.height,
     ) * d.zoom;
   const sw = img.width * scale,
     sh = img.height * scale;
   const cropped =
     (d.hero < 2 && d.suit !== 1) || (d.hero === 3 && [0, 2].includes(d.suit));
-  const left =
-      600 -
-      sw / 2 +
-      d.x +
-      (upgraded ? sw * 0.14 : 0) +
-      (brooklyn ? sw * 0.09 : 0),
+  const left = 600 - sw / 2 + d.x + (upgraded ? sw * 0.14 : 0),
     top = (cropped ? 1630 - sh : centerY - sh / 2) + d.y;
   ctx.save();
   for (const [color, x, y] of [

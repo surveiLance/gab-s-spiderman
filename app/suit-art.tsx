@@ -2,15 +2,15 @@ import { useId } from "react";
 
 export function SuitArt({
   src,
-  brooklyn,
   onError,
 }: {
   src: string;
-  brooklyn: boolean;
   onError: () => void;
 }) {
   const id = useId();
   const upgraded = src.endsWith("/mcu/04.png");
+  const stark = src.endsWith("/mcu/02.png");
+  const brooklyn = src.endsWith("/miles/03.png");
   const cropped =
     /\/(raimi|amazing)\/(01|03)\.png$|\/(insomniac)\/(01|03)\.png$/.test(src);
   return (
@@ -34,9 +34,9 @@ export function SuitArt({
           id={id + "photo"}
           href={src}
           onError={onError}
-          x={upgraded ? "12%" : brooklyn ? "15%" : "3%"}
-          width={upgraded ? "84%" : "94%"}
-          y={brooklyn ? "4%" : "7%"}
+          x={upgraded ? "12%" : stark ? "-3%" : brooklyn ? "8%" : "3%"}
+          width={upgraded || brooklyn ? "84%" : "94%"}
+          y="7%"
           height={cropped ? "95%" : "85%"}
           preserveAspectRatio={cropped ? "xMidYMax meet" : "xMidYMid meet"}
         />

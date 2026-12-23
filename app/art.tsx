@@ -382,14 +382,7 @@ export const Portrait = memo(function Portrait({
   const [failed, setFailed] = useState("");
   const id = useId();
   if (!src || failed === src) return <PortraitArt i={i} variant={variant} />;
-  if (suit)
-    return (
-      <SuitArt
-        brooklyn={i === 4 && variant === 2}
-        src={suit}
-        onError={() => setFailed(src)}
-      />
-    );
+  if (suit) return <SuitArt src={suit} onError={() => setFailed(src)} />;
   if (!suit && src.endsWith("/portrait.png"))
     return <Printed i={i} src={src} onError={() => setFailed(src)} />;
   return (
