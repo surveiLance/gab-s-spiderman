@@ -2114,7 +2114,7 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   white-space: nowrap;
 }
 .casebook {
-  --acid: #ccff38;
+  --acid: color-mix(in srgb, var(--villain) 44%, white);
   display: grid;
   grid-template-columns: minmax(208px, 24%) 1fr;
   gap: 22px;
@@ -2129,7 +2129,8 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   justify-content: flex-start;
   background: #201e29;
   color: var(--paper);
-  border-left: 3px solid #494353;
+  border-left: 6px solid var(--villain);
+  box-shadow: inset 1px 0 #ffffff52;
   padding: 14px 12px;
   gap: 12px;
   text-align: left;
@@ -2137,25 +2138,27 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
 }
 .index-rail span {
   font: 24px var(--display);
-  color: #a09aaf;
+  color: color-mix(in srgb, var(--villain) 45%, white);
 }
 .index-rail button:hover {
-  border-color: var(--acid);
-  color: var(--acid);
+  background: color-mix(in srgb, var(--villain) 24%, #201e29);
+  color: white;
 }
 .index-rail button[aria-pressed="true"] {
-  background: var(--acid);
-  color: var(--ink);
-  border-color: var(--ink);
+  background: var(--villain);
+  color: var(--lettering);
+  outline: 2px solid var(--paper);
   transform: rotate(-1.5deg);
   box-shadow: 4px 4px #ff2452;
 }
 .index-rail button[aria-pressed="true"] span {
-  color: #415415;
+  color: inherit;
 }
 .case-page {
   min-width: 0;
-  box-shadow: 6px 7px #f52d55;
+  box-shadow:
+    6px 7px var(--villain),
+    7px 8px #fff6;
   background: var(--paper);
   border: 3px solid var(--ink);
 }
@@ -2181,15 +2184,21 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
 .case-sheet h3 {
   padding: 20px 4% 25px;
   background:
-    radial-gradient(#18132736 1.3px, transparent 1.6px) 0 0/6px 6px,
+    radial-gradient(
+        color-mix(in srgb, var(--lettering) 16%, transparent) 1.3px,
+        transparent 1.6px
+      )
+      0 0/6px 6px,
     repeating-conic-gradient(
       from 5deg at 86% 140%,
-      #aee926 0 7deg,
-      var(--acid) 7deg 14deg
+      color-mix(in srgb, var(--villain) 88%, var(--lettering)) 0 7deg,
+      var(--villain) 7deg 14deg
     );
   font: 400 clamp(40px, 5vw, 76px)/1 var(--display);
   clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%);
-  text-shadow: 3px 3px var(--paper);
+  background-color: var(--villain);
+  color: var(--lettering);
+  text-shadow: 3px 3px var(--shadow);
 }
 .case-sheet h3 span {
   display: inline-block;
@@ -2212,9 +2221,18 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
 .case-sheet li + li {
   border-top: 2px dashed #20143550;
 }
+.case-sheet strong svg {
+  background: var(--villain);
+  color: var(--lettering);
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 1px solid #0004;
+  transform: rotate(-4deg);
+}
 .case-sheet strong {
   gap: 9px;
-  color: #901333;
+  color: color-mix(in srgb, var(--villain) 42%, #100d19);
   font: 700 21px var(--cond);
   letter-spacing: 0.05em;
   margin-bottom: 6px;

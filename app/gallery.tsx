@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -14,16 +14,34 @@ import { heroes } from "./data";
 const icons = [Crosshair, Zap, Swords, Flag];
 const pad = (n: number) => String(n).padStart(2, "0");
 
+// Choose the higher contrast of black or white using relative luminance.
+function inkStyle(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((start) => {
+    const channel = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179;
+  return {
+    "--villain": hex,
+    "--lettering": light ? "#000" : "#fff",
+    "--shadow": light ? "#fff9" : "#0009",
+  } as CSSProperties;
+}
+
 export function Files({ hero }: { hero: number }) {
   const [index, select] = useState(0);
   const list = rogues[hero];
-  const [name, identity, ...copy] = list[index];
+  const [name, identity, ink, ...copy] = list[index];
   return (
-    <div className="casebook">
+    <div className="casebook" style={inkStyle(ink.hex)}>
       <div className="index-rail" role="group" aria-label="Villains">
-        {list.map(([alias], j) => (
+        {list.map(([alias, , swatch], j) => (
           <button
             key={alias}
+            style={inkStyle(swatch.hex)}
+            title={swatch.name + " • " + swatch.hex}
             aria-pressed={index === j}
             onClick={() => select(j)}
           >

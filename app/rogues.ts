@@ -16,6 +16,7 @@ export const versions = [
 type Rogue = [
   alias: string,
   identity: string,
+  ink: { hex: string; name: string },
   intro: string,
   debut: string,
   fights: string,
@@ -27,6 +28,7 @@ export const rogues: Rogue[][] = [
     [
       "The Green Goblin",
       "Dr. Norman Osborn",
+      { hex: "#2E5A36", name: "Goblin Armor Green" },
       "Norman Osborn runs Oscorp and treats a military contract as a matter of survival. An experimental serum gives him tremendous strength and a ruthless second personality with access to a glider and pumpkin bombs.",
       "In Spider-Man (2002), Norman welcomes his son Harry’s friend Peter into his life. Facing the loss of government funding, he tests the serum on himself and kills his assistant.",
       "The Goblin attacks the Oscorp board at the Unity Day festival, where Spider-Man knocks him off his glider. At the Queensboro Bridge, he forces Peter to choose between Mary Jane and a tram full of children before dragging him into a brutal fight in an abandoned building.",
@@ -35,6 +37,7 @@ export const rogues: Rogue[][] = [
     [
       "Doctor Octopus",
       "Dr. Otto Octavius",
+      { hex: "#D96B27", name: "Tentacle Core Amber" },
       "Otto Octavius wants to give the world a cheap, renewable source of energy. Four mechanical arms let him handle a fusion reaction, and an inhibitor chip keeps their artificial intelligence out of his thoughts.",
       "In Spider-Man 2 (2004), Harry introduces Peter to the scientist whose work he admires. A public demonstration kills Otto’s wife Rosie and destroys the chip, leaving the arms free to encourage a second experiment at any cost.",
       "Otto takes Aunt May hostage during a bank robbery and battles Peter up the side of a building. Later he tears the brakes out of an elevated train, leaving Peter too exhausted from saving its passengers to resist capture.",
@@ -43,6 +46,7 @@ export const rogues: Rogue[][] = [
     [
       "The New Goblin",
       "Harry Osborn",
+      { hex: "#1E2421", name: "Tactical Matte Black" },
       "Harry Osborn believes his closest friend murdered his father. He inherits Norman’s strength formula and takes to the air with a compact glider, a sword and a stockpile of explosives.",
       "Harry first appears as Peter’s school friend in Spider-Man (2002). After uncovering Norman’s hidden arsenal in Spider-Man 2, he uses it to ambush Peter in Spider-Man 3 (2007).",
       "Harry attacks an unmasked Peter above the streets, chasing him through alleys until a web line knocks him off his board. When his memory returns after the crash, Harry provokes another fight at home, where Peter hurls a pumpkin bomb back into his face.",
@@ -51,6 +55,7 @@ export const rogues: Rogue[][] = [
     [
       "Sandman",
       "Flint Marko",
+      { hex: "#C2A278", name: "Shifting Sand Tan" },
       "Flint Marko is a fugitive trying to pay for his daughter Penny’s medical care. His body can break apart into grains, pass through barriers or gather enough sand to tower over a building.",
       "In Spider-Man 3 (2007), Marko slips away from prison to visit Penny. Fleeing police, he falls into a particle experiment and struggles to piece himself back together around the locket that holds her picture.",
       "Peter intercepts Marko during an armored truck robbery and finds his punches passing straight through him. After learning of Marko’s role in Uncle Ben’s death, Peter floods him out of a subway tunnel. Marko later joins Venom at the construction site, where Harry’s explosives scatter his giant form.",
@@ -59,6 +64,7 @@ export const rogues: Rogue[][] = [
     [
       "Venom",
       "Edward Brock Jr.",
+      { hex: "#0D0D0F", name: "Symbiote Pitch Black" },
       "Eddie Brock is a freelance photographer determined to take Peter’s place at the Daily Bugle. Bonding with the alien suit gives him Spider-Man’s abilities, knowledge of Peter’s private life and a partner that shares his grudge.",
       "In Spider-Man 3 (2007), Eddie competes for a staff job by selling a doctored photograph of Spider-Man. Peter exposes the fraud, and Eddie is in the church below when Peter tears off the symbiote in the bell tower.",
       "Venom recruits Sandman and suspends Mary Jane above a construction site to lure Peter into a trap. He binds Peter in black webbing and turns Harry’s glider against the friends when Harry intervenes.",
@@ -69,6 +75,7 @@ export const rogues: Rogue[][] = [
     [
       "The Lizard",
       "Dr. Curt Connors",
+      { hex: "#3B6E4C", name: "Reptilian Scale Green" },
       "Curt Connors is an Oscorp geneticist who once worked with Peter’s father. He wants to regrow his missing arm, but his reptile serum also gives him claws, a powerful tail and a dangerous conviction that everyone should share his transformation.",
       "In The Amazing Spider-Man (2012), Peter brings Connors an equation from his father’s papers. Under pressure to begin human trials, Connors injects himself and transforms on the way to stop his employer from testing the drug on patients.",
       "Peter saves motorists from the Lizard on the Williamsburg Bridge and follows him into the sewers. Connors discovers Peter’s identity, attacks him at school and climbs Oscorp Tower to disperse the serum across Manhattan.",
@@ -77,6 +84,7 @@ export const rogues: Rogue[][] = [
     [
       "Electro",
       "Max Dillon",
+      { hex: "#00A8FF", name: "High-Voltage Electric Blue" },
       "Max Dillon is an electrical engineer whose work keeps New York running while his colleagues barely acknowledge him. After an accident, he can absorb electricity, travel along power lines and discharge enough energy to black out the city.",
       "In The Amazing Spider-Man 2 (2014), Spider-Man saves Max on the street and remembers the name on his badge. Max builds a friendship in his imagination around that encounter. A fall into a tank of electric eels at Oscorp changes his body overnight.",
       "A frightened Max draws power in Times Square, where police gunfire and the crowd’s attention to Spider-Man turn the encounter violent. Peter uses a fire hose to stop him, but Harry later frees him from Ravencroft for a showdown at the power grid.",
@@ -85,6 +93,7 @@ export const rogues: Rogue[][] = [
     [
       "Green Goblin",
       "Harry Osborn",
+      { hex: "#3E4A3D", name: "Mutated Disease Green" },
       "Harry Osborn inherits Oscorp and the genetic illness that killed his father. Desperate to survive, he stakes his life on spider venom and an armored flight suit with a built-in healing system.",
       "In The Amazing Spider-Man 2 (2014), Harry returns home to see his dying father and reconnects with Peter. Spider-Man refuses to give him potentially lethal blood, so Harry breaks into Oscorp’s restricted facilities with Electro’s help. The venom mutates him before he can climb into the suit.",
       "Harry sees Gwen beside Spider-Man after the grid battle and realizes who wears the mask. He carries her into the air and fights Peter among the gears of a clock tower while Peter tries to keep her suspended by a web.",
@@ -93,6 +102,7 @@ export const rogues: Rogue[][] = [
     [
       "Rhino",
       "Aleksei Sytsevich",
+      { hex: "#54585A", name: "Soviet Mech Grey" },
       "Aleksei Sytsevich is a violent hijacker with a personal score to settle against Spider-Man. Oscorp’s mechanized rhinoceros armor gives him heavy guns, missiles and a four-legged charging mode.",
       "The Amazing Spider-Man 2 (2014) opens Peter’s crime-fighting story with Aleksei speeding through Manhattan in a truck carrying plutonium. After his arrest, Harry’s associates arrange his escape and give him the Rhino suit.",
       "Peter stops the truck, secures the stolen material and leaves Aleksei webbed up for police. Months later, a boy in a Spider-Man costume stands between the armored Rhino and the police until Peter returns to take his place.",
@@ -103,6 +113,7 @@ export const rogues: Rogue[][] = [
     [
       "Vulture",
       "Adrian Toomes",
+      { hex: "#5CFF5C", name: "Chitauri Core Neon" },
       "Adrian Toomes owns a salvage company that loses its biggest contract to Damage Control. He keeps his crew employed by selling weapons made from alien wreckage, using a powered wing harness and talons to steal supplies.",
       "Spider-Man: Homecoming (2017) introduces Toomes during the cleanup after the Battle of New York. Years into the illegal operation, he snatches Peter out of a pursuit and drops him into a lake.",
       "Peter interrupts a weapons deal aboard the Staten Island Ferry and later discovers that Toomes is his date’s father. Toomes buries him beneath a warehouse, but Peter digs himself out and pursues him onto a plane carrying Avengers equipment.",
@@ -111,6 +122,7 @@ export const rogues: Rogue[][] = [
     [
       "Shocker",
       "Jackson Brice & Herman Schultz",
+      { hex: "#C8962E", name: "Quilted Gauntlet Mustard" },
       "Two members of Adrian Toomes’ salvage crew share the Shocker name. Jackson Brice likes to show off the gauntlet’s concussive punch, while Herman Schultz uses it to keep Spider-Man off the crew’s trail.",
       "In Spider-Man: Homecoming (2017), Peter catches Brice and Schultz pitching alien weapons to Aaron Davis. Brice calls himself the Shocker during the deal. After Toomes accidentally kills Brice with a confiscated weapon, he hands the gauntlet to Schultz.",
       "Brice blasts Peter away from the weapons sale, kicking off a chase through the neighborhood. On homecoming night, Schultz ambushes Peter outside school and sends him crashing into a line of buses before he can get his mask on.",
@@ -119,6 +131,7 @@ export const rogues: Rogue[][] = [
     [
       "Mysterio",
       "Quentin Beck",
+      { hex: "#6A329F", name: "Illusion Cape Royal Purple" },
       "Quentin Beck is a former Stark employee who wants the world to recognize him as its next great superhero. His crew combines holographic projections with armed drones so that imaginary monsters leave real destruction behind.",
       "In Spider-Man: Far From Home (2019), Beck appears in Mexico as a warrior battling an enormous creature. He wins Peter’s trust in Europe with a story about losing his family on another Earth, then persuades him to hand over Stark’s drone network.",
       "Outside Berlin, Beck traps Peter inside layers of illusion and steers him into the path of a train. On Tower Bridge, Peter trusts his spider-sense to dismantle the drones and catch Beck’s concealed pistol at close range.",
@@ -127,6 +140,7 @@ export const rogues: Rogue[][] = [
     [
       "Green Goblin",
       "Norman Osborn",
+      { hex: "#2E5A36", name: "Goblin Armor Green" },
       "Norman Osborn arrives from another universe with a weaponized glider, pumpkin bombs and a second personality that prizes power above all else. Norman wants help getting home, while the Goblin sees Peter’s cure as an attempt to erase him.",
       "In Spider-Man: No Way Home (2021), a familiar bomb lands on the highway just after Peter subdues Doctor Octopus. A frightened Norman later smashes his mask and seeks shelter at Aunt May’s outreach center.",
       "Peter senses the Goblin taking over during the cure attempt at Happy’s apartment. Norman drives Peter through multiple floors and fatally wounds May. Peter corners him again on the fallen shield at the Statue of Liberty.",
@@ -135,6 +149,7 @@ export const rogues: Rogue[][] = [
     [
       "Doctor Octopus",
       "Otto Octavius",
+      { hex: "#D96B27", name: "Tentacle Core Amber" },
       "Otto Octavius comes from a world where his fusion experiment is moments from disaster. His four mechanical arms have taken control of his judgment, and he holds Spider-Man responsible for the loss of his machine.",
       "In Spider-Man: No Way Home (2021), Otto tears through highway traffic looking for the Peter Parker he remembers. He realizes he has the wrong man only after removing part of the younger Peter’s mask.",
       "Otto pins Peter beneath the bridge and strips nanotechnology from the Iron Spider suit. The stolen material links his arms to Peter’s controls, letting Peter immobilize Otto and rescue a stranded driver.",
@@ -143,6 +158,7 @@ export const rogues: Rogue[][] = [
     [
       "Electro",
       "Max Dillon",
+      { hex: "#00A8FF", name: "High-Voltage Electric Blue" },
       "Max Dillon arrives as living electricity from the universe of Andrew Garfield’s Spider-Man. Energy in this world restores his human appearance, and the prospect of an even greater supply gives him a reason to stay.",
       "In Spider-Man: No Way Home (2021), Peter finds Max feeding on power lines outside the city. Once disconnected from the grid, Max remembers the overload that brought him here and agrees to hear Peter’s plan.",
       "Sandman helps Peter cut Max off from the transmission towers. Max later tears away his unfinished cure and takes an arc reactor, using its energy to batter all three Spider-Men at the Statue of Liberty.",
@@ -151,6 +167,7 @@ export const rogues: Rogue[][] = [
     [
       "Sandman",
       "Flint Marko",
+      { hex: "#C2A278", name: "Shifting Sand Tan" },
       "Flint Marko can disperse into dust and rebuild himself on a colossal scale. His priority is getting home to his daughter, and every delay makes him less willing to trust the strangers offering help.",
       "In Spider-Man: No Way Home (2021), Flint rises from the ground to protect Peter from Electro. His cooperation ends when Peter transports Max away and Flint realizes this Spider-Man is a stranger.",
       "Flint first shields Peter while he brings down the power lines. At the Statue of Liberty, he turns the surrounding sand into a giant body and tries to seize the spell box so he can end the ordeal himself.",
@@ -159,6 +176,7 @@ export const rogues: Rogue[][] = [
     [
       "The Lizard",
       "Curt Connors",
+      { hex: "#3B6E4C", name: "Reptilian Scale Green" },
       "Curt Connors is a geneticist trapped in a reptilian body with remarkable strength and regenerative abilities. He considers the transformation an improvement and doubts Peter can safely change the visitors’ destinies.",
       "By the time Peter meets Connors in Spider-Man: No Way Home (2021), Doctor Strange has already captured him in the sewers. From his cell, Connors recognizes Max Dillon and learns how their enemies’ battles ended back home.",
       "Connors attacks Peter outside Happy’s building when the attempt to cure the visitors falls apart. At the Statue of Liberty he races through the scaffolding, using his claws and tail to break up the Spider-Men’s formation.",
@@ -169,6 +187,7 @@ export const rogues: Rogue[][] = [
     [
       "Mister Negative",
       "Martin Li",
+      { hex: "#F5F5F7", name: "Inverted Stark White" },
       "Martin Li founded the FEAST shelters where Aunt May works. Childhood experiments left him able to channel negative energy into weapons and bend people to his will, and he wants Norman Osborn to pay for what happened to his family.",
       "Marvel’s Spider-Man (2018) introduces Li as May’s generous employer while masked Inner Demons seize territory from Wilson Fisk. Peter recognizes Li at the City Hall bombing and begins uncovering the connection between the shelter director and the gang.",
       "Peter fights Li inside a runaway subway train after a struggle over the Devil’s Breath bioweapon. At the hidden Oscorp laboratory, Li pulls Peter into a mental battlefield where he must face a towering demon and waves of attackers.",
@@ -177,6 +196,7 @@ export const rogues: Rogue[][] = [
     [
       "Electro",
       "Max Dillon",
+      { hex: "#00E5FF", name: "Arc Lightning Cyan" },
       "Max Dillon can ride electrical currents and send bolts across a city block. He wants to shed his physical body entirely, and Otto offers to help him become pure energy.",
       "In Marvel’s Spider-Man (2018), Electro greets Peter at the Raft during a coordinated prison break. His attack draws Peter through the prison and onto the roof, where the rest of Otto’s team closes in.",
       "At the power station, Max fires across the yard while Vulture dives at Peter from above. Peter swings between the towers, webs Max to interrupt his attacks and destroys the transformers that feed him.",
@@ -185,6 +205,7 @@ export const rogues: Rogue[][] = [
     [
       "Vulture",
       "Adrian Toomes",
+      { hex: "#274E13", name: "Flight Wing Hunter Green" },
       "Adrian Toomes is one of Peter’s longest-standing enemies and flies on a harness armed with razor-sharp feathers. Years of exposure to his equipment have left him with cancer, and Otto offers the possibility of treatment.",
       "Already imprisoned when Marvel’s Spider-Man (2018) begins, Toomes takes flight during the Raft breakout. He attacks Peter in the air before joining the other escapees in a rooftop ambush.",
       "Toomes dives through the power station while Electro fills the air with lightning. Peter dodges the passes, sends bladed projectiles back at Toomes and closes the distance with a web strike.",
@@ -193,6 +214,7 @@ export const rogues: Rogue[][] = [
     [
       "Rhino",
       "Aleksei Sytsevich",
+      { hex: "#43464B", name: "Reinforced Titanium" },
       "Aleksei Sytsevich is trapped inside the enormous armored shell that gives him his devastating charge. Otto wins his loyalty by promising to free him from the suit.",
       "In Marvel’s Spider-Man (2018), Rhino bursts into Peter’s path during the Raft riot. He helps overwhelm Spider-Man on the roof and later joins Scorpion on a mission to disrupt relief supplies.",
       "Rhino turns a shipping yard into a demolition course as Peter swings between cranes and containers. Peter drops heavy loads onto the charging giant and attacks while the impacts leave him stunned.",
@@ -201,6 +223,7 @@ export const rogues: Rogue[][] = [
     [
       "Scorpion",
       "Mac Gargan",
+      { hex: "#38761D", name: "Venomous Tail Green" },
       "Mac Gargan fights in powered armor with a mechanical tail that delivers a hallucinogenic toxin. A mountain of debt makes Otto’s offer to clear his obligations especially attractive.",
       "In Marvel’s Spider-Man (2018), Gargan lashes out at Peter during the escape from the Raft. His freedom gives him a chance to settle an old score with Spider-Man while working for Otto.",
       "A sting in Central Park makes Peter see the streets submerged in poison and giant tails bursting from the ground. After synthesizing an antidote, Peter faces Gargan again at the docks, dodging venom shots while Rhino charges.",
@@ -209,6 +232,7 @@ export const rogues: Rogue[][] = [
     [
       "Doctor Octopus",
       "Otto Octavius",
+      { hex: "#E6B800", name: "Neural Interface Yellow" },
       "Otto Octavius is Peter’s mentor and research partner in a struggling prosthetics laboratory. As a degenerative illness threatens his mobility, Otto builds four mechanical limbs whose neural interface also erodes his inhibitions.",
       "Marvel’s Spider-Man (2018) first shows Peter helping Otto after a prosthetic demonstration goes wrong. Norman cuts off the lab’s funding, and Otto pushes ahead despite Peter’s warnings. At the Raft, he reveals himself as the leader of the Sinister Six.",
       "Otto releases Devil’s Breath and later takes the antiserum from the hidden lab. Wearing armor built to withstand the tentacles, Peter battles him across the roof and down the glass face of Oscorp Tower.",
@@ -217,6 +241,7 @@ export const rogues: Rogue[][] = [
     [
       "Kingpin",
       "Wilson Fisk",
+      { hex: "#121216", name: "Monolithic Suit Black" },
       "Wilson Fisk runs a criminal empire behind the polished exterior of a legitimate businessman. His influence reaches inside the police department, and his physical strength makes him dangerous even after his guards are gone.",
       "Marvel’s Spider-Man (2018) opens with Peter racing to help police execute a warrant at Fisk Tower. Fisk orders his men to destroy evidence, forcing Peter to reach the servers before the files disappear.",
       "Fisk seals himself behind protective glass and turns automated turrets on Spider-Man. Peter webs the guns and tears them loose before facing Fisk’s charges and grappling with him through several floors.",
@@ -225,6 +250,7 @@ export const rogues: Rogue[][] = [
     [
       "Tombstone",
       "Lonnie Lincoln",
+      { hex: "#A3A8AD", name: "Alabaster Skin Grey" },
       "Lonnie Lincoln leads a biker gang from an auto shop and has skin tough enough to withstand a blade. His crew is preparing a drug that can give ordinary criminals a temporary version of that protection.",
       "During Mary Jane’s investigation in Marvel’s Spider-Man (2018), she sneaks through Lincoln’s garage and sees him shrug off a knife attack. Equipment recovered from the shop gives Peter a lead on the gang’s deliveries.",
       "Peter tracks a shipment, analyzes the drug and brings a counteragent to the garage. He must fight through Lincoln’s bikers and dodge the sweep of a burning chain to get close enough to use it.",
@@ -233,6 +259,7 @@ export const rogues: Rogue[][] = [
     [
       "Tinkerer",
       "Phin Mason",
+      { hex: "#7B2CBF", name: "Programmable Matter Violet" },
       "Phin Mason is a gifted engineer and Miles Morales’ childhood friend in the Insomniac universe. She arms the Underground with programmable matter that shifts from a blade to a shield in an instant, determined to expose the company responsible for her brother’s death.",
       "In Marvel’s Spider-Man: Miles Morales (2020), Phin reconnects with Miles over a holiday dinner in Harlem. Miles later sees the Tinkerer unmasked during a raid on a Roxxon convoy. Her brother Rick died trying to shut down the company’s dangerous Nuform project.",
       "Miles chases Phin through the city and reveals his identity when she corners him. At Roxxon Plaza, he dodges her transforming weapons and uses bioelectric attacks to break through her defenses as the reactor approaches overload.",
@@ -241,6 +268,7 @@ export const rogues: Rogue[][] = [
     [
       "Kraven the Hunter",
       "Sergei Kravinoff",
+      { hex: "#78512D", name: "Lion Mane Fur Brown" },
       "Sergei Kravinoff leads an army of hunters equipped with cloaking devices, mechanical beasts and enough firepower to seize a city block. Dying of cancer, he wants a final opponent capable of killing him on his own terms.",
       "Marvel’s Spider-Man 2 (2023) introduces Kraven in a jungle where a challenger fails to satisfy his appetite for danger. A map of New York’s superpowered residents draws him to the city, where his hunters begin collecting prisoners for him to fight.",
       "Kraven mortally wounds Peter during the rescue of Curt Connors, prompting Harry’s symbiote to bond with Peter to save him. Later, Kraven uses a ringing bell to weaken the black suit in his arena. Miles intervenes before Peter can give Kraven the death he wants.",
@@ -249,6 +277,7 @@ export const rogues: Rogue[][] = [
     [
       "Venom",
       "Harry Osborn",
+      { hex: "#08080A", name: "Abyssal Symbiote Black" },
       "Harry Osborn dreams of healing the world with his best friend Peter Parker. The alien symbiote keeping Harry alive twists that dream into a plan to bond all humanity to a hive mind, giving him immense strength, tendrils and wings.",
       "After glimpses of Harry suspended in an Oscorp tank in the earlier games, Marvel’s Spider-Man 2 (2023) brings him home to Peter. The symbiote transfers to Peter to heal a fatal wound, leaving Harry’s illness to return. When Harry takes it back at Oscorp, the two emerge as Venom.",
       "Venom turns New York into a nest of symbiotes and confronts Peter at their old high school. Peter uses his Anti-Venom powers to strip away the living armor, while Miles takes on the winged creature at the Emily-May Foundation.",
@@ -259,6 +288,7 @@ export const rogues: Rogue[][] = [
     [
       "Kingpin",
       "Wilson Fisk",
+      { hex: "#121216", name: "Monolithic Suit Black" },
       "Wilson Fisk is a Brooklyn crime boss who lost his wife Vanessa and son Richard in a car crash. He uses his fortune to build a collider that can bring alternate versions of them into his life, even if it destroys the city around him.",
       "In Spider-Man: Into the Spider-Verse (2018), Miles watches Fisk’s collider tear open a passage between worlds. When the wounded Peter Parker warns him about the experiment, Fisk kills him in front of Miles.",
       "Fisk corners Miles inside the running collider after the other Spider-People go home. Their fight spills onto a train amid fragments of different New Yorks, where another Vanessa and Richard witness Fisk’s violence.",
@@ -267,6 +297,7 @@ export const rogues: Rogue[][] = [
     [
       "Prowler",
       "Aaron Davis",
+      { hex: "#4B1D70", name: "Stealth Suit Deep Purple" },
       "Aaron Davis is the uncle Miles trusts with his art and his worries about school. He also works as Fisk’s masked enforcer, using powered claws and a suit that lets him pursue targets across rooftops.",
       "In Spider-Man: Into the Spider-Verse (2018), Aaron takes Miles into an abandoned tunnel to paint a mural. After the collider test, the Prowler hunts the young witness through the tunnels without realizing who he is.",
       "Miles uses his new invisibility to escape the first pursuit and later discovers the Prowler’s identity in Aaron’s apartment. During the attack on Aunt May’s house, Aaron corners Miles on a rooftop and raises a claw to strike.",
@@ -275,6 +306,7 @@ export const rogues: Rogue[][] = [
     [
       "Doctor Octopus",
       "Dr. Olivia Octavius",
+      { hex: "#39FF14", name: "Alchemax Acid Green" },
       "Olivia Octavius runs research at Alchemax and builds the collider that Kingpin hopes will reunite him with his family. She is fascinated by what happens to a body stranded in the wrong universe, and her four flexible mechanical arms make it hard for a research subject to leave.",
       "In Spider-Man: Into the Spider-Verse (2018), Miles and Peter B. Parker sneak into her laboratory looking for the collider schematics. Olivia takes a sample from the visiting Peter and recognizes that his cells are deteriorating. She unfolds her tentacles to keep him under observation.",
       "Olivia pursues the pair through the Alchemax cafeteria and into the woods, where Gwen swings in to help them escape. She tears into Aunt May’s house with Fisk’s crew and later tangles with the Spider-People inside the collider.",
@@ -283,6 +315,7 @@ export const rogues: Rogue[][] = [
     [
       "Tombstone",
       "Lonnie Lincoln",
+      { hex: "#A3A8AD", name: "Alabaster Skin Grey" },
       "Lonnie Lincoln is Kingpin’s pale, sharply dressed enforcer in Miles’ Brooklyn. He relies on brute strength and a heavy pair of fists to keep intruders away from Fisk’s operation.",
       "In Spider-Man: Into the Spider-Verse (2018), Tombstone appears at Fisk’s side as the crime boss oversees the collider project. When Miles becomes a witness to the killing of Brooklyn’s Spider-Man, Fisk sends his people to silence him.",
       "Tombstone joins the raid on Aunt May’s house, where Miles’ allies scramble to protect him and the device that can stop the collider. In the final battle, Spider-Man Noir takes on the hulking enforcer while the team fights to open a route home.",
@@ -291,6 +324,7 @@ export const rogues: Rogue[][] = [
     [
       "The Spot",
       "Dr. Johnathan Ohnn",
+      { hex: "#000000", name: "Dimensional Portal Void" },
       "Johnathan Ohnn is a former Alchemax scientist whose body is covered in portals that can redirect anything passing through them. He blames Miles for the collider accident that changed him and wants Miles to feel an equally personal loss.",
       "In Spider-Man: Across the Spider-Verse (2023), Miles catches the Spot trying to rob a convenience store with a portal. Their awkward encounter turns personal when Ohnn explains that he brought the spider that bit Miles over from Earth-42.",
       "Miles finds his own blows coming back through portals during their Brooklyn fight. In Mumbattan, Miles and the other Spider-People race to stop Ohnn from drawing power from another collider.",
@@ -299,6 +333,7 @@ export const rogues: Rogue[][] = [
     [
       "Spider-Man 2099",
       "Miguel O’Hara",
+      { hex: "#E63946", name: "Laser Webbing Crimson" },
       "Miguel O’Hara leads the Spider Society from Nueva York and believes certain shared events hold the multiverse together. His claws, enhanced strength and dimensional watch make him a formidable opponent when Miles challenges that belief.",
       "Miguel debuts in the post-credits scene of Into the Spider-Verse (2018), testing a jump into another animated universe. In Across the Spider-Verse (2023), he becomes Miles’ antagonist when he insists that saving Miles’ father could doom an entire world.",
       "Miguel traps Miles in an energy field, but Miles breaks out and leads the Society across Nueva York. On a speeding train, Miguel pins him down and reveals that the spider that bit him came from another dimension.",

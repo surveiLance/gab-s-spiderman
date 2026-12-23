@@ -8,7 +8,8 @@ assert.deepEqual(
 );
 const text = rogues
   .map((group, i) => {
-    const profiles = group.map(([name, identity, ...copy]) => {
+    const profiles = group.map(([name, identity, ink, ...copy]) => {
+      assert.match(ink.hex, /^#[A-F0-9]{6}$/);
       assert.equal(copy.length, 4);
       const bullets = copy.map((entry, k) => {
         const count = entry
