@@ -4,7 +4,7 @@ import { rogues, fields, versions } from "../app/rogues.ts";
 
 assert.deepEqual(
   rogues.map((group) => group.length),
-  [5, 4, 7, 8, 4],
+  [5, 4, 8, 11, 6],
 );
 const text = rogues
   .map((group, i) => {
@@ -12,7 +12,7 @@ const text = rogues
       assert.equal(copy.length, 4);
       const bullets = copy.map((entry, k) => {
         const count = entry
-          .replace(/\bDr\./g, "Dr")
+          .replace(/\b(?:Dr|B)\./g, "Dr")
           .match(/[.!?](?=\s|$)/g)?.length;
         assert.ok(
           count === 2 || count === 3,
@@ -26,4 +26,7 @@ const text = rogues
   })
   .join("\n\n");
 await writeFile("public/rogues.md", text + "\n");
-console.log("Verified 28 profiles and 112 categories");
+const total = rogues.flat().length;
+console.log(
+  `Verified ${total} profiles and ${total * fields.length} categories`,
+);

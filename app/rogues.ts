@@ -9,7 +9,7 @@ export const versions = [
   "Tobey Maguire • Raimi trilogy",
   "Andrew Garfield • The Amazing Spider-Man 1 & 2",
   "Tom Holland • MCU Spider-Man trilogy",
-  "Yuri Lowenthal • Marvel’s Spider-Man (PS4)",
+  "Yuri Lowenthal • Insomniac’s Spider-Man games",
   "Miles Morales • Spider-Verse films",
 ];
 
@@ -107,6 +107,14 @@ export const rogues: Rogue[][] = [
       "Spider-Man: Homecoming (2017) introduces Toomes during the cleanup after the Battle of New York. Years into the illegal operation, he snatches Peter out of a pursuit and drops him into a lake.",
       "Peter interrupts a weapons deal aboard the Staten Island Ferry and later discovers that Toomes is his date’s father. Toomes buries him beneath a warehouse, but Peter digs himself out and pursues him onto a plane carrying Avengers equipment.",
       "The plane crashes on the beach at Coney Island, where the damaged wings explode as Toomes tries to escape with cargo. Peter pulls him from the flames and leaves him for the authorities. In prison, Toomes keeps Peter’s identity from Mac Gargan.",
+    ],
+    [
+      "Shocker",
+      "Jackson Brice & Herman Schultz",
+      "Two members of Adrian Toomes’ salvage crew share the Shocker name. Jackson Brice likes to show off the gauntlet’s concussive punch, while Herman Schultz uses it to keep Spider-Man off the crew’s trail.",
+      "In Spider-Man: Homecoming (2017), Peter catches Brice and Schultz pitching alien weapons to Aaron Davis. Brice calls himself the Shocker during the deal. After Toomes accidentally kills Brice with a confiscated weapon, he hands the gauntlet to Schultz.",
+      "Brice blasts Peter away from the weapons sale, kicking off a chase through the neighborhood. On homecoming night, Schultz ambushes Peter outside school and sends him crashing into a line of buses before he can get his mask on.",
+      "Ned snags the gauntlet with a spare web-shooter just as Schultz winds up for another hit. Peter takes the opening and leaves Schultz webbed to a school bus while he goes after Toomes.",
     ],
     [
       "Mysterio",
@@ -222,6 +230,30 @@ export const rogues: Rogue[][] = [
       "Peter tracks a shipment, analyzes the drug and brings a counteragent to the garage. He must fight through Lincoln’s bikers and dodge the sweep of a burning chain to get close enough to use it.",
       "The counteragent leaves Lincoln vulnerable long enough for Peter to finish the fight. Peter leaves him for the police, but the effect is temporary and Lincoln looks forward to another round.",
     ],
+    [
+      "Tinkerer",
+      "Phin Mason",
+      "Phin Mason is a gifted engineer and Miles Morales’ childhood friend in the Insomniac universe. She arms the Underground with programmable matter that shifts from a blade to a shield in an instant, determined to expose the company responsible for her brother’s death.",
+      "In Marvel’s Spider-Man: Miles Morales (2020), Phin reconnects with Miles over a holiday dinner in Harlem. Miles later sees the Tinkerer unmasked during a raid on a Roxxon convoy. Her brother Rick died trying to shut down the company’s dangerous Nuform project.",
+      "Miles chases Phin through the city and reveals his identity when she corners him. At Roxxon Plaza, he dodges her transforming weapons and uses bioelectric attacks to break through her defenses as the reactor approaches overload.",
+      "Phin realizes too late that Roxxon changed the reactor and that the blast will destroy Harlem. Miles absorbs the energy, but he cannot hold it. Phin carries him high above the rooftops and sacrifices herself so he can release it safely.",
+    ],
+    [
+      "Kraven the Hunter",
+      "Sergei Kravinoff",
+      "Sergei Kravinoff leads an army of hunters equipped with cloaking devices, mechanical beasts and enough firepower to seize a city block. Dying of cancer, he wants a final opponent capable of killing him on his own terms.",
+      "Marvel’s Spider-Man 2 (2023) introduces Kraven in a jungle where a challenger fails to satisfy his appetite for danger. A map of New York’s superpowered residents draws him to the city, where his hunters begin collecting prisoners for him to fight.",
+      "Kraven mortally wounds Peter during the rescue of Curt Connors, prompting Harry’s symbiote to bond with Peter to save him. Later, Kraven uses a ringing bell to weaken the black suit in his arena. Miles intervenes before Peter can give Kraven the death he wants.",
+      "Kraven finally finds his match when Harry emerges from Oscorp as Venom. Their fight tears through Times Square, where Venom overpowers Kraven and kills him.",
+    ],
+    [
+      "Venom",
+      "Harry Osborn",
+      "Harry Osborn dreams of healing the world with his best friend Peter Parker. The alien symbiote keeping Harry alive twists that dream into a plan to bond all humanity to a hive mind, giving him immense strength, tendrils and wings.",
+      "After glimpses of Harry suspended in an Oscorp tank in the earlier games, Marvel’s Spider-Man 2 (2023) brings him home to Peter. The symbiote transfers to Peter to heal a fatal wound, leaving Harry’s illness to return. When Harry takes it back at Oscorp, the two emerge as Venom.",
+      "Venom turns New York into a nest of symbiotes and confronts Peter at their old high school. Peter uses his Anti-Venom powers to strip away the living armor, while Miles takes on the winged creature at the Emily-May Foundation.",
+      "Harry briefly regains control and asks Peter to end the bond, knowing what it could cost him. The team destroys the meteorite powering the infestation, and Peter purges Venom from Harry. Miles restarts Harry’s heart, but Harry remains in a coma.",
+    ],
   ],
   [
     [
@@ -239,6 +271,22 @@ export const rogues: Rogue[][] = [
       "In Spider-Man: Into the Spider-Verse (2018), Aaron takes Miles into an abandoned tunnel to paint a mural. After the collider test, the Prowler hunts the young witness through the tunnels without realizing who he is.",
       "Miles uses his new invisibility to escape the first pursuit and later discovers the Prowler’s identity in Aaron’s apartment. During the attack on Aunt May’s house, Aaron corners Miles on a rooftop and raises a claw to strike.",
       "Miles removes his mask, and Aaron refuses to kill his nephew. Fisk shoots Aaron for sparing him. Before dying, Aaron tells Miles how much he believes in him.",
+    ],
+    [
+      "Doctor Octopus",
+      "Dr. Olivia Octavius",
+      "Olivia Octavius runs research at Alchemax and builds the collider that Kingpin hopes will reunite him with his family. She is fascinated by what happens to a body stranded in the wrong universe, and her four flexible mechanical arms make it hard for a research subject to leave.",
+      "In Spider-Man: Into the Spider-Verse (2018), Miles and Peter B. Parker sneak into her laboratory looking for the collider schematics. Olivia takes a sample from the visiting Peter and recognizes that his cells are deteriorating. She unfolds her tentacles to keep him under observation.",
+      "Olivia pursues the pair through the Alchemax cafeteria and into the woods, where Gwen swings in to help them escape. She tears into Aunt May’s house with Fisk’s crew and later tangles with the Spider-People inside the collider.",
+      "Olivia squares up for another attack as the collider pulls objects from other worlds into the chamber. A truck hurtles across her path and knocks her out of the fight, leaving her fate uncertain.",
+    ],
+    [
+      "Tombstone",
+      "Lonnie Lincoln",
+      "Lonnie Lincoln is Kingpin’s pale, sharply dressed enforcer in Miles’ Brooklyn. He relies on brute strength and a heavy pair of fists to keep intruders away from Fisk’s operation.",
+      "In Spider-Man: Into the Spider-Verse (2018), Tombstone appears at Fisk’s side as the crime boss oversees the collider project. When Miles becomes a witness to the killing of Brooklyn’s Spider-Man, Fisk sends his people to silence him.",
+      "Tombstone joins the raid on Aunt May’s house, where Miles’ allies scramble to protect him and the device that can stop the collider. In the final battle, Spider-Man Noir takes on the hulking enforcer while the team fights to open a route home.",
+      "Noir gets the better of Tombstone in the chaos around the collider. By the time Miles faces Fisk alone, his enforcer is out of the fight, and the film leaves his subsequent whereabouts unknown.",
     ],
     [
       "The Spot",

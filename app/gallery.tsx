@@ -95,7 +95,7 @@ export function Gallery() {
       <div className="case-version">
         <h2>{versions[hero]}</h2>
         <a download href="/rogues.md">
-          <Download size={16} /> All 28 files
+          <Download size={16} /> All {rogues.flat().length} files
         </a>
       </div>
       <Files hero={hero} key={hero} />
