@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { heroes } from "./data";
 import { RotateCcw, Trophy } from "lucide-react";
@@ -101,9 +102,15 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
   }, [same, count, total, done]);
   if (same)
     return (
-      <div className="verdict">
-        <h2>Mirror match • Draw</h2>Choose two different universes to score a
-        matchup.
+      <div className="verdict mirror" role="status">
+        <h2>Mirror match • Draw</h2>
+        <Image
+          src="/pointing.png"
+          width={7201}
+          height={5401}
+          sizes="(max-width: 680px) 80vw, 520px"
+          alt="Two identical Spider-Men pointing at each other"
+        />
       </div>
     );
   const left = decisions.slice(0, count).filter((d) => d === 0).length;

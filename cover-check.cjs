@@ -48,7 +48,7 @@ const { chromium } = require("playwright"),
       );
       await p.getByText("Remix", { exact: true }).click();
       await p.getByLabel("Cover line").fill("Saved edition");
-      await p.getByRole("button", { name: "Compare", exact: true }).click();
+      await p.getByRole("button", { name: "Clash", exact: true }).click();
       await p.locator(".duo").waitFor();
       await p.getByText("Cover Lab", { exact: true }).first().click();
       await p.getByText(/Drag the character/).waitFor();

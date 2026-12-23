@@ -705,11 +705,12 @@ function Vault({
     </section>
   );
 }
-function Compare({ discover }: { discover: (n: number) => void }) {
+function Clash({ discover }: { discover: (n: number) => void }) {
   const [pair, set] = useState([0, 4]);
+  const [started, start] = useState(false);
   return (
     <section className="compare">
-      <h1>Head to Head</h1>
+      <h1>Clash</h1>
       <div className="duo">
         {pair.map((i, j) => (
           <div key={j} style={css(i)}>
@@ -718,7 +719,7 @@ function Compare({ discover }: { discover: (n: number) => void }) {
               value={i}
               onChange={(e) => {
                 const v = Number(e.target.value);
-                if (v === pair[1 - j]) discover(2);
+                start(false);
                 set(j ? [pair[0], v] : [v, pair[1]]);
               }}
             >
@@ -736,7 +737,19 @@ function Compare({ discover }: { discover: (n: number) => void }) {
         ))}
         <strong>VS</strong>
       </div>
-      <Verdict key={pair.join("-")} pair={pair} names={pair.map(label)} />
+      {started ? (
+        <Verdict pair={pair} names={pair.map(label)} />
+      ) : (
+        <button
+          className="fight"
+          onClick={() => {
+            start(true);
+            if (pair[0] === pair[1]) discover(2);
+          }}
+        >
+          FIGHT
+        </button>
+      )}
       {categories.map((t, n) => (
         <div key={t} className="stat">
           <b>{t}</b>
@@ -763,17 +776,18 @@ function save(key: string, data: number[]) {
 const tabs = [
   ["home", "Multiverse"],
   ["vault-0", "Suit Vault"],
-  ["compare", "Compare"],
+  ["clash", "Clash"],
   ["cover", "Cover Lab"],
 ] as const;
 function route() {
+  if (location.hash === "#compare") return "clash";
   const custom = location.hash.match(/^#cover-([0-4])-([0-5])$/);
   if (custom && heroes[+custom[1]].suits[+custom[2]])
     return location.hash.slice(1);
   return (
     location.hash
       .slice(1)
-      .match(/^(story-[0-4]|vault-[0-4]|compare|cover)$/)?.[0] || "home"
+      .match(/^(story-[0-4]|vault-[0-4]|clash|cover)$/)?.[0] || "home"
   );
 }
 export default function Page() {
@@ -952,7 +966,7 @@ export default function Page() {
                     suit={costume === undefined ? 1 : Number(costume)}
                   />
                 ) : (
-                  <Compare discover={discover} />
+                  <Clash discover={discover} />
                 )}
               </>
             )}

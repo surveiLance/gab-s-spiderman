@@ -19,7 +19,12 @@ const { chromium } = require("playwright"),
       await p.screenshot({ path: "/tmp/r" + j + ".jpg" });
     }
     await p.locator(".intro").waitFor({ state: "detached" });
-    await p.getByRole("button", { name: "Compare", exact: true }).click();
+    await p.getByRole("button", { name: "Clash", exact: true }).click();
+    const fight = p.getByRole("button", { name: "FIGHT" });
+    await fight.waitFor();
+    await p.waitForTimeout(800);
+    assert.equal(await p.locator(".verdict").count(), 0);
+    await fight.click();
     await p.waitForSelector(".award svg");
     await p.screenshot({ path: "/tmp/result.jpg" });
     await p.getByText("Rematch").click();
@@ -32,8 +37,12 @@ const { chromium } = require("playwright"),
       for (let c = 0; c < 5; c++) {
         await p.locator("select").first().selectOption(String(a));
         await p.locator("select").last().selectOption(String(c));
+        assert.equal(await p.locator(".verdict").count(), 0);
+        await fight.click();
         if (a === c) {
           await p.getByText(/Mirror match/).waitFor();
+          await p.locator(".mirror img").evaluate((img) => img.decode());
+          assert.equal(await p.locator(".tally").count(), 0);
           continue;
         }
         await p.waitForSelector(".award svg");

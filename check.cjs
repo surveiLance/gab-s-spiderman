@@ -35,7 +35,7 @@ const { chromium } = require("playwright");
       await shot("story");
       await p.getByText("Suit Vault", { exact: true }).first().click();
       await shot("vault");
-      await p.getByText("Compare", { exact: true }).first().click();
+      await p.getByText("Clash", { exact: true }).first().click();
       await shot("compare");
     }
   } finally {

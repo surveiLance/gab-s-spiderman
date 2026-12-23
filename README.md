@@ -17,7 +17,7 @@ Run `npm run lint` and `npm run typecheck`. With the server listening on port 30
 
 ## Head to head
 
-The Compare tab uses seven subjective editorial rankings in app/verdict.tsx. Each category awards one point to the higher-ranked selection. Four points secure the win and all seven categories count toward the final score. Matching a character against themselves produces a draw. The expandable breakdown lists the winning feat for each point. Run `node score.cjs` against the local dev server to check all 25 selections, score totals, and symmetry when swapping the two sides.
+Clash waits for FIGHT before revealing scores. It uses seven subjective editorial rankings in app/verdict.tsx. Each category awards one point to the higher-ranked selection. Four points secure the win and all seven categories count toward the final score. Matching a character against themselves produces a draw. The expandable breakdown lists the winning feat for each point. Run `node score.cjs` against the local dev server to check all 25 selections, score totals, and symmetry when swapping the two sides.
 
 ## Cover Lab
 
