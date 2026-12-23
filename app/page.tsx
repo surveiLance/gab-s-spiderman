@@ -27,6 +27,7 @@ import {
 import { Portrait, Spider, City } from "./art";
 import { heroes, categories } from "./data";
 import { CoverLab } from "./cover";
+import { Gallery, Files } from "./gallery";
 import { Verdict } from "./verdict";
 
 const css = (i: number) =>
@@ -398,8 +399,7 @@ function Story({
   discover: (n: number) => void;
 }) {
   const h = heroes[i],
-    [chapter, set] = useState(0),
-    [bad, setBad] = useState(0);
+    [chapter, set] = useState(0);
   const ref = useRef<HTMLElement>(null);
   function readPage(n: number) {
     if (n !== chapter) turn("chapter", () => set(n));
@@ -513,63 +513,7 @@ function Story({
       </article>
       <article>
         <h2>Rogues’ gallery</h2>
-        <div className="tabs">
-          {h.stats[7].split(" / ").map((t, n) => (
-            <button key={t} aria-pressed={n === bad} onClick={() => setBad(n)}>
-              {t}
-            </button>
-          ))}
-        </div>
-        <div className="rogue">
-          <svg viewBox="0 0 120 120" aria-hidden>
-            <path fill="var(--accent)" d="M0 17L110 0 120 104 8 120Z" />
-            <path
-              fill="#0c0912"
-              d={
-                [
-                  "M10 17L50 47 83 33 107 8 93 79 60 108 22 73Z M26 47L52 65 35 64Z M92 42L70 65 85 58Z",
-                  "M69 5L19 69 52 64 40 114 101 39 63 48Z",
-                  "M60 4A56 56 0 1 0 61 4M26 40L54 70 32 63Z M94 40L66 70 88 63Z M26 78L46 85 51 81 60 91 70 81 75 85 94 78 60 103Z",
-                  "M7 47L44 53 59 19 76 55 112 47 86 76 97 104 60 92 21 107 33 75Z",
-                ][(bad + i) % 4]
-              }
-              fillRule="evenodd"
-            />
-          </svg>
-          <p>
-            {
-              [
-                [
-                  "Norman turns Peter’s loyalty to Harry against him.",
-                  "Otto’s reactor threatens the city he hoped to power.",
-                  "Flint Marko’s confession changes Peter’s memory of Ben’s death.",
-                  "Eddie Brock bonds with the alien Peter rejected.",
-                ],
-                [
-                  "Curt Connors wants every New Yorker to share his transformation.",
-                  "Max Dillon turns the power grid into a weapon.",
-                  "Harry brings the fight to a clock tower.",
-                ],
-                [
-                  "Adrian Toomes salvages alien wreckage to build weapons.",
-                  "Quentin Beck stages disasters with drones.",
-                  "Norman tests May’s belief that every villain deserves help.",
-                ],
-                [
-                  "Otto turns prosthetic research into a means of revenge.",
-                  "Martin Li hides a second life behind FEAST.",
-                  "The hunter stalks New York for a final opponent.",
-                  "Harry offers Peter a terrifying way to heal the world.",
-                ],
-                [
-                  "Fisk tears dimensions apart to bring his family back.",
-                  "A collider accident gives a scientist portals and a grudge.",
-                  "Under the hood, Miles finds his uncle Aaron.",
-                ],
-              ][i][bad]
-            }
-          </p>
-        </div>
+        <Files hero={i} />
       </article>
       <article className="paper">
         <h2>Margin notes</h2>
@@ -788,6 +732,7 @@ function save(key: string, data: number[]) {
 const tabs = [
   ["home", "Multiverse"],
   ["vault-0", "Suit Vault"],
+  ["villains", "Villains"],
   ["clash", "Clash"],
   ["cover", "Cover Lab"],
 ] as const;
@@ -799,7 +744,7 @@ function route() {
   return (
     location.hash
       .slice(1)
-      .match(/^(story-[0-4]|vault-[0-4]|clash|cover)$/)?.[0] || "home"
+      .match(/^(story-[0-4]|vault-[0-4]|villains|clash|cover)$/)?.[0] || "home"
   );
 }
 export default function Page() {
@@ -971,6 +916,8 @@ export default function Page() {
                   <Story i={i} go={go} discover={discover} />
                 ) : kind === "vault" ? (
                   <Vault key={i} i={i} go={go} discover={discover} />
+                ) : kind === "villains" ? (
+                  <Gallery />
                 ) : kind === "cover" ? (
                   <CoverLab
                     resume={key === undefined}
