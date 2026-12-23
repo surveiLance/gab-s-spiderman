@@ -90,17 +90,20 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
     order.indexOf(pair[0]) < order.indexOf(pair[1]) ? 0 : 1,
   );
   const total = rounds.length;
-  const done = count === total;
+  // Beat zero is the face-off. Hold the seventh point before the trophy.
+  const done = count > total;
+  const facing = count === 0;
+  const revealed = Math.min(count, total);
   useEffect(() => {
-    if (same || done) return;
+    if (done) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = setTimeout(
-      () => setCount(reduced ? total : count + 1),
-      reduced ? 0 : 420,
+      () => setCount(reduced || same ? total + 1 : count + 1),
+      reduced ? 0 : facing ? 1200 : 720,
     );
     return () => clearTimeout(timer);
-  }, [same, count, total, done]);
-  if (same)
+  }, [same, count, total, done, facing]);
+  if (same && done)
     return (
       <div className="verdict mirror" role="status">
         <h2>Mirror match • Draw</h2>
@@ -113,11 +116,11 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
         />
       </div>
     );
-  const left = decisions.slice(0, count).filter((d) => d === 0).length;
-  const scores = [left, count - left];
-  const winner = left > count - left ? 0 : 1;
+  const left = decisions.slice(0, revealed).filter((d) => d === 0).length;
+  const scores = [left, revealed - left];
+  const winner = left > revealed - left ? 0 : 1;
   return (
-    <div className="verdict">
+    <div className={facing ? "verdict faceoff" : "verdict"}>
       <div className="tally">
         {scores.map((s, j) => (
           <div key={j} style={{ color: heroes[pair[j]].color }}>
@@ -125,20 +128,29 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
             <b>{names[j]}</b>
           </div>
         ))}
-        <div className="award" aria-live="polite">
+        <div className="award" aria-live="polite" aria-atomic="true">
           {done ? (
             <>
               <b>
                 <Trophy size={18} /> Winner
               </b>
-              <h2>{names[winner]}</h2>
+              <h2 key="winner">{names[winner]}</h2>
             </>
+          ) : facing ? (
+            <h2>Face off!</h2>
           ) : (
             <>
               <b>
-                Round {count + 1} / {total}
+                Round {count} / {total}
               </b>
-              <h2>{rounds[count][0]}</h2>
+              <h2 key={count}>{rounds[count - 1][0]}</h2>
+              <span
+                key={"point-" + count}
+                className="point-credit"
+                style={{ color: heroes[pair[decisions[count - 1]]].color }}
+              >
+                +1 {names[decisions[count - 1]]}
+              </span>
             </>
           )}
         </div>
@@ -155,7 +167,7 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
       </div>
       <div className="rules">
         <small>Fan verdict • One point per category. First to four wins.</small>
-        <button onClick={() => setCount(done ? 0 : total)}>
+        <button onClick={() => setCount(done ? 0 : total + 1)}>
           {done ? (
             <>
               <RotateCcw size={14} />
@@ -166,28 +178,30 @@ export function Verdict({ pair, names }: { pair: number[]; names: string[] }) {
           )}
         </button>
       </div>
-      <details>
-        <summary>How the points were awarded</summary>
-        <small>
-          These picks reflect our favorite feats across the films and games.
-          Each category favors a different skill. The rankings are subjective.
-        </small>
-        {rounds.map(([title, , why], n) => (
-          <div className="round" key={title}>
-            <b>{title}</b>
-            {n < count ? (
-              <>
-                <strong style={{ color: heroes[pair[decisions[n]]].color }}>
-                  +1 {names[decisions[n]]}
-                </strong>
-                <span>{why[pair[decisions[n]]]}</span>
-              </>
-            ) : (
-              <span>Pending</span>
-            )}
-          </div>
-        ))}
-      </details>
+      {!same && (
+        <details>
+          <summary>How the points were awarded</summary>
+          <small>
+            These picks reflect our favorite feats across the films and games.
+            Each category favors a different skill. The rankings are subjective.
+          </small>
+          {rounds.map(([title, , why], n) => (
+            <div className="round" key={title}>
+              <b>{title}</b>
+              {n < count ? (
+                <>
+                  <strong style={{ color: heroes[pair[decisions[n]]].color }}>
+                    +1 {names[decisions[n]]}
+                  </strong>
+                  <span>{why[pair[decisions[n]]]}</span>
+                </>
+              ) : (
+                <span>Pending</span>
+              )}
+            </div>
+          ))}
+        </details>
+      )}
     </div>
   );
 }

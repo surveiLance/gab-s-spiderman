@@ -705,6 +705,21 @@ function Vault({
     </section>
   );
 }
+// Keep the five SVG portraits mounted so switching an opponent only
+// changes visibility and never recreates their image or halftone mask.
+function Fighter({ selected }: { selected: number }) {
+  return (
+    <div className="scene">
+      <City i={selected} />
+      {heroes.map((_, i) => (
+        <div className="fighter" key={i} hidden={selected !== i}>
+          <Portrait i={i} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Clash({ discover }: { discover: (n: number) => void }) {
   const [pair, set] = useState([0, 4]);
   const [started, start] = useState(false);
@@ -729,10 +744,7 @@ function Clash({ discover }: { discover: (n: number) => void }) {
                 </option>
               ))}
             </select>
-            <div className="scene">
-              <City i={i} />
-              <Portrait i={i} />
-            </div>
+            <Fighter selected={i} />
           </div>
         ))}
         <strong>VS</strong>

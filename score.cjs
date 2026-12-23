@@ -25,6 +25,13 @@ const { chromium } = require("playwright"),
     await p.waitForTimeout(800);
     assert.equal(await p.locator(".verdict").count(), 0);
     await fight.click();
+    await p.waitForSelector(".faceoff");
+    for (let n = 1; n <= 7; n++) {
+      await p.getByText("Round " + n + " / 7", { exact: true }).waitFor();
+      const values = await p.locator(".tally strong").allTextContents();
+      assert.equal(Number(values[0]) + Number(values[1]), n);
+      assert.equal(await p.locator(".award svg").count(), 0);
+    }
     await p.waitForSelector(".award svg");
     await p.screenshot({ path: "/tmp/result.jpg" });
     await p.getByText("Rematch").click();
