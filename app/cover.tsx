@@ -5,7 +5,14 @@ import { heroes } from "./data";
 
 const ink = "#100d1a",
   paper = "#fff4d6";
-const paints = ["#ff3447", "#ffc334", "#39ceff", "#50edc3", "#d077ff"];
+const paints = [
+  "#ff3447",
+  "#ffc334",
+  "#39ceff",
+  "#50edc3",
+  "#d077ff",
+  "#10295c",
+];
 const styles = ["Sunburst", "After dark", "Pop art"];
 const titles = [
   "With great power",
@@ -29,7 +36,7 @@ function initial(hero: number, suit: number): Design {
     hero,
     suit,
     style: hero === 4 ? 1 : 0,
-    color: [1, 2, 0, 3, 4][hero],
+    color: hero === 1 && suit === 1 ? 5 : [1, 2, 0, 3, 4][hero],
     headline: titles[hero],
     x: 0,
     y: 0,
@@ -115,7 +122,11 @@ function draw(
       ctx.lineTo(-18, -1500);
       ctx.lineTo(k % 3 ? 32 : 110, -1500);
       ctx.closePath();
-      ctx.fillStyle = night ? accent + "46" : paper + "90";
+      ctx.fillStyle = night
+        ? accent + "46"
+        : d.color === 5
+          ? "#4786d042"
+          : paper + "90";
       ctx.fill();
     }
   }
@@ -171,11 +182,12 @@ function draw(
   ctx.restore();
   const upgraded = d.hero === 2 && d.suit === 3;
   const wide = (d.hero === 4 && d.suit === 2) || (d.hero === 2 && d.suit === 1);
-  const centerY = upgraded ? 1010 : wide ? 920 : 955;
+  const firstSuit = d.hero === 1 && d.suit === 1;
+  const centerY = upgraded ? 1010 : wide || firstSuit ? 920 : 955;
   const scale =
     Math.min(
       (wide ? 1100 : upgraded ? 1170 : 1550) / img.width,
-      1290 / img.height,
+      (firstSuit ? 1000 : 1290) / img.height,
     ) * d.zoom;
   const sw = img.width * scale,
     sh = img.height * scale;
@@ -345,13 +357,17 @@ export function CoverLab({
     set({
       ...initial(h, pick(heroes[h].suits.length)),
       style: pick(3),
-      color: pick(5),
+      color: pick(paints.length),
     });
   }
   return (
     <section
       className="lab"
-      style={{ "--accent": paints[d.color] } as React.CSSProperties}
+      style={
+        {
+          "--accent": d.color === 5 ? paints[2] : paints[d.color],
+        } as React.CSSProperties
+      }
     >
       <div className="press">
         <canvas
@@ -474,9 +490,11 @@ export function CoverLab({
             {paints.map((p, i) => (
               <button
                 key={p}
-                aria-label={["Scarlet", "Gold", "Blue", "Mint", "Violet"][i]}
+                aria-label={
+                  ["Scarlet", "Gold", "Blue", "Mint", "Violet", "Navy"][i]
+                }
                 aria-pressed={i === d.color}
-                style={{ background: p }}
+                style={{ background: p, color: i === 5 ? paper : ink }}
                 onClick={() => patch({ color: i })}
               >
                 {i === d.color && <Check />}

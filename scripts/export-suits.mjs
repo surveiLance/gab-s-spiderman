@@ -15,7 +15,7 @@ for (const [i, hero] of heroes.entries()) {
     const file = (await readdir(folder)).find((f) => f.startsWith(num + "."));
     const src = file
       ? folder + "/" + file
-      : "public/characters/" + name + "/portrait.png";
+      : "public/characters/" + name + (name === "amazing" ? "/portrait.jpeg" : "/portrait.png");
     const frame = file ? suitFrames[i + "-" + j] : frames[i];
     const { width, height } = frame;
     const outline = file ? frame.outline : frame.path;

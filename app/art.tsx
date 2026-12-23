@@ -4,7 +4,7 @@ import { frames } from "./frames";
 import { PortraitFiles } from "./portraits";
 import { memo, useId, useContext, useState } from "react";
 const ink = "#080811";
-const colors = ["#ffae31", "#29c7ff", "#ff413d", "#95eae8", "#df59ff"];
+const colors = ["#ffae31", "#10295c", "#ff413d", "#95eae8", "#df59ff"];
 export function Spider({ color = "currentColor" }: { color?: string }) {
   return (
     <svg viewBox="-60 -55 120 110" fill={color} aria-hidden>
@@ -62,7 +62,7 @@ function CityArt({ i, sky = colors[i] }: { i: number; sky?: string }) {
           {Array.from({ length: 24 }, (_, n) => (
             <path
               key={n}
-              stroke={night ? "#bbc2d2" : sky}
+              stroke={night ? "#bbc2d2" : sky === colors[1] ? "#386498" : sky}
               strokeWidth="6"
               strokeDasharray="4 3 6 9"
               d={"M4 " + (10 + n * 12) + "h40"}
@@ -383,7 +383,7 @@ export const Portrait = memo(function Portrait({
   const id = useId();
   if (!src || failed === src) return <PortraitArt i={i} variant={variant} />;
   if (suit) return <SuitArt src={suit} onError={() => setFailed(src)} />;
-  if (!suit && src.endsWith("/portrait.png"))
+  if (src.includes("/characters/"))
     return <Printed i={i} src={src} onError={() => setFailed(src)} />;
   return (
     <svg className="portrait" aria-hidden viewBox="0 0 400 700">

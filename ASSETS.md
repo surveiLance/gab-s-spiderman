@@ -1,10 +1,10 @@
 # Artwork manifest
 
-The five user-supplied PNG posters are stored unchanged as public/characters/{universe}/portrait.png in debut order. app/frames.ts defines their individual silhouette paths and mask centers in source pixels. app/printed.tsx renders the clipped Next.js optimized images with separate ink, color registration, hatching and halftone layers. Update the matching path and measurements when replacing a PNG poster. The second vault slot for each universe uses its supplied portrait unless a dedicated suit file exists. The vault uses nineteen standalone transparent PNGs in public/cutouts. Run `node scripts/export-suits.mjs` with Node 24 to render them again using the silhouette paths in app/suit-frames.ts and app/frames.ts. The original files remain unchanged. Fonts are bundled from Fontsource.
+The five user-supplied posters are stored unchanged as public/characters/{universe}/portrait.png (portrait.jpeg for Andrew) in debut order. app/frames.ts defines their individual silhouette paths and mask centers in source pixels. app/printed.tsx renders the clipped Next.js optimized images with separate ink, color registration, hatching and halftone layers. Update the matching path and measurements when replacing a poster. The second vault slot for each universe uses its supplied portrait unless a dedicated suit file exists. The vault uses nineteen standalone transparent PNGs in public/cutouts. Run `node scripts/export-suits.mjs` with Node 24 to render them again using the silhouette paths in app/suit-frames.ts and app/frames.ts. The original files remain unchanged. Fonts are bundled from Fontsource.
 
 | Folder under public | File | Target size | Use |
 | --- | --- | --- | --- |
-| characters/{universe} | portrait.png | Original poster dimensions | Intro, splash, featured suit, story and comparison. |
+| characters/{universe} | portrait.png or portrait.jpeg | Original poster dimensions | Intro, splash, featured suit, story and comparison. |
 | backgrounds | {universe}.webp | 2400 × 1600, opaque | Replace the procedural skyline beneath portraits. |
 | animations | 01 through 05, supplied sequence layers | 1920 × 1080, alpha | The opening uses the supplied cutouts on swinging, split-panel and falling paths. Additional animation files are optional. |
 | suits/{universe} | 01.webp onward | 1200 × 2100, alpha | Replace shared portrait variations in the vault. Match the order below. |
