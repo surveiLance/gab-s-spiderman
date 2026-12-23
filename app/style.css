@@ -244,8 +244,7 @@ h2,
 }
 .city,
 .portrait,
-.fx,
-.scan {
+.fx {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -697,22 +696,6 @@ select {
 .suit4-2 .portrait {
   filter: contrast(1.4);
 }
-.scan {
-  background: linear-gradient(
-    transparent 48%,
-    var(--accent) 50%,
-    transparent 52%
-  );
-  animation: scan 0.65s both;
-}
-@keyframes scan {
-  from {
-    translate: 0 -60%;
-  }
-  to {
-    translate: 0 60%;
-  }
-}
 .duo,
 .stat {
   display: grid;
@@ -1017,8 +1000,7 @@ dialog::backdrop {
     --x: 0px !important;
     --y: 0px !important;
   }
-  .wipe,
-  .scan {
+  .wipe {
     display: none;
   }
   .intro > *:not(.skip, .introTitle) {
@@ -1577,17 +1559,6 @@ dialog::backdrop {
 .suit .city {
   transform: none;
 }
-.vault-art {
-  animation: ink-in 0.35s ease-out both;
-}
-@keyframes ink-in {
-  from {
-    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-  }
-  to {
-    clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
-  }
-}
 nav {
   gap: clamp(14px, 2.1vw, 38px);
   white-space: nowrap;
@@ -1595,61 +1566,6 @@ nav {
 .make-cover {
   display: flex;
   margin: 16px 0 9px;
-}
-.pageTurn {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 8;
-  overflow: hidden;
-  visibility: hidden;
-  animation: turnVisible 0.64s both;
-}
-.pageTurn > div {
-  position: absolute;
-  inset: -12%;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(#15121a88 1.5px, transparent 2px) 0 0/8px 8px,
-    repeating-conic-gradient(from 17deg, #ff253f 0 6deg, #ed102e 6deg 8deg);
-  border-inline: 12px solid #100b16;
-  box-shadow:
-    0 0 0 9px var(--paper),
-    0 0 0 24px var(--ink);
-  animation: flipPage 0.64s cubic-bezier(0.75, 0, 0.17, 1) both;
-}
-.pageTurn strong {
-  font: 400 clamp(85px, 14vw, 230px) var(--display);
-  transform: skew(9deg) rotate(-10deg);
-  text-shadow:
-    6px 7px #070714,
-    -6px -4px #13cbe9;
-  -webkit-text-stroke: 9px #0a0712;
-  paint-order: stroke;
-}
-@keyframes turnVisible {
-  0%,
-  99% {
-    visibility: visible;
-  }
-  100% {
-    visibility: hidden;
-  }
-}
-@keyframes flipPage {
-  0% {
-    transform: skew(-9deg) translateX(-125%);
-  }
-  41% {
-    transform: skew(-9deg) translateX(-3%);
-  }
-  59% {
-    transform: skew(-9deg) translateX(3%);
-  }
-  100% {
-    transform: skew(-9deg) translateX(125%);
-  }
 }
 .lab {
   display: grid;
@@ -1828,11 +1744,7 @@ nav {
     font-size: 14vw;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .pageTurn {
-    display: none;
-  }
-}
+
 .vault .feature .tabs {
   display: grid;
   grid-auto-flow: column;
@@ -1842,4 +1754,169 @@ nav {
 .vault .feature .tabs button {
   padding-inline: 0;
   min-height: 44px;
+}
+
+/* Leave the controls in place while the illustrated sheet turns. */
+html[data-turn="chapter"] .comic {
+  view-transition-name: sheet;
+}
+html[data-turn]::view-transition {
+  pointer-events: none;
+}
+html[data-turn]::view-transition-group(*) {
+  animation-duration: 240ms;
+  animation-timing-function: ease-out;
+}
+html[data-turn]::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+html[data-turn]::view-transition-new(root) {
+  animation: none;
+}
+html[data-turn="section"]::view-transition-old(root),
+html[data-turn]::view-transition-old(sheet) {
+  opacity: 1;
+  z-index: 1;
+  animation: peel 250ms cubic-bezier(0.35, 0, 0.2, 1) both;
+  box-shadow:
+    7px 0 var(--paper),
+    12px 0 var(--ink),
+    18px 0 22px #08051388;
+  transform-origin: left bottom;
+}
+html[data-turn="section"]::view-transition-new(root),
+html[data-turn]::view-transition-new(sheet) {
+  animation: settle 270ms ease-out both;
+}
+html[data-turn="section"]::view-transition-group(root),
+html[data-turn="chapter"]::view-transition-group(sheet) {
+  overflow: hidden;
+}
+@keyframes peel {
+  to {
+    transform: translateX(-110%) skewX(-6deg);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateX(3%);
+    opacity: 0.76;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tabs button,
+  nav button {
+    transition:
+      color 0.14s,
+      background-color 0.14s;
+  }
+  .vault .feature,
+  .vault .vault-art {
+    animation: settle 190ms ease-out;
+  }
+  @supports not (view-transition-name: sheet) {
+    main {
+      animation: settle 0.18s ease-out;
+    }
+  }
+}
+.comic {
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  text-align: left;
+  isolation: isolate;
+  margin: 26px auto 16px;
+  border: 6px solid var(--ink);
+  outline: 4px solid var(--paper);
+  box-shadow: 9px 10px var(--accent);
+  background: var(--ink);
+  color: var(--ink);
+}
+.narration {
+  padding: clamp(22px, 3vw, 42px) 15% clamp(22px, 3vw, 42px) 8%;
+  background:
+    radial-gradient(#12092318 1px, transparent 1.3px) 0 0/5px 5px,
+    var(--paper);
+  clip-path: polygon(0 0, 100% 0, 87% 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+}
+.narration b {
+  color: var(--ink);
+  background: #ffdc47;
+  border: 2px solid;
+  padding: 4px 9px;
+  font-size: 15px;
+  transform: rotate(-2deg);
+}
+.narration h3 {
+  font: 400 clamp(38px, 4.2vw, 66px)/0.98 var(--display);
+  margin: 24px 0 12px;
+}
+.narration p {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+}
+.illustration {
+  position: relative;
+  margin-left: -11%;
+  clip-path: polygon(11% 0, 100% 0, 100% 100%, 0 100%);
+  min-height: clamp(315px, 30vw, 410px);
+}
+.illustration .vault-art {
+  transform: translateX(3%) scale(1.1);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font: 22px var(--display);
+  letter-spacing: 0.05em;
+  margin-top: 25px;
+}
+.pager button {
+  width: 44px;
+  height: 44px;
+  border: 2px solid;
+}
+.pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+  color: inherit;
+}
+@media (max-width: 700px) {
+  #origin {
+    padding: 40px 4%;
+  }
+  #origin .tabs {
+    gap: 4px;
+    justify-content: center;
+  }
+  #origin .tabs button {
+    font-size: 14px;
+    padding: 12px 7px;
+    letter-spacing: 0.03em;
+  }
+  .comic {
+    grid-template-columns: 1fr;
+  }
+  .illustration {
+    grid-row: 1;
+    min-height: 210px;
+    margin: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 93%, 0 100%);
+  }
+  .narration {
+    padding: 20px;
+    margin-top: -9px;
+    clip-path: polygon(0 15px, 100% 0, 100% 100%, 0 100%);
+  }
+  .narration h3 {
+    margin: 14px 0 8px;
+    font-size: 33px;
+  }
 }

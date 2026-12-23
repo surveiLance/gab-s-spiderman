@@ -9,7 +9,8 @@ import {
   useLayoutEffect,
   type CSSProperties,
 } from "react";
-import { motion, MotionConfig } from "motion/react";
+import { flushSync } from "react-dom";
+import { MotionConfig } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -342,6 +343,50 @@ function Panels({ go }: { go: (v: string) => void }) {
     </div>
   );
 }
+// Snapshot just the changing panel on in-page turns. A new turn interrupts
+// the last one, so fast clicks never queue behind a timer.
+let currentTurn: ViewTransition | undefined;
+function turn(scope: "section" | "chapter", update: () => void) {
+  if (
+    !document.startViewTransition ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    update();
+    return;
+  }
+  const root = document.documentElement;
+  currentTurn?.skipTransition();
+  root.dataset.turn = scope;
+  const transition = document.startViewTransition(() => flushSync(update));
+  currentTurn = transition;
+  // A superseded turn can be skipped before the browser has captured it.
+  transition.ready.catch((error) => {
+    if (error.name !== "AbortError") console.error(error);
+  });
+  transition.finished.finally(() => {
+    if (currentTurn === transition) {
+      delete root.dataset.turn;
+      currentTurn = undefined;
+    }
+  });
+}
+
+const chapters = ["Origin", "Turning point", "Legacy"];
+const issues = [
+  ["The missing spider", "One wrong turn", "The last stop"],
+  ["Behind locked doors", "On the bridge", "A second chance"],
+  ["After school", "Under the rubble", "Forgotten"],
+  ["Power vacuum", "The mentor", "One last dose"],
+  ["Number 42", "Through the door", "My own story"],
+];
+const costumes = [
+  [0, 0, 1],
+  [0, 1, 2],
+  [0, 0, 5],
+  [0, 1, 1],
+  [0, 1, 2],
+];
+
 function Story({
   i,
   go,
@@ -355,6 +400,10 @@ function Story({
     [chapter, set] = useState(0),
     [bad, setBad] = useState(0);
   const ref = useRef<HTMLElement>(null);
+  function readPage(n: number) {
+    if (n !== chapter) turn("chapter", () => set(n));
+  }
+  const variant = costumes[i][chapter];
   useLayoutEffect(() => {
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -408,19 +457,46 @@ function Story({
       <article id="origin">
         <h2>Behind the mask</h2>
         <div className="tabs">
-          {["Origin", "Turning point", "Legacy"].map((t, n) => (
-            <button aria-pressed={chapter === n} key={t} onClick={() => set(n)}>
+          {chapters.map((t, n) => (
+            <button
+              aria-pressed={chapter === n}
+              key={t}
+              onClick={() => readPage(n)}
+            >
               {t}
             </button>
           ))}
         </div>
-        <motion.p
-          key={chapter}
-          initial={{ opacity: 0.2 }}
-          animate={{ opacity: 1 }}
-        >
-          {h.story[chapter]}
-        </motion.p>
+        <div className="comic" aria-live="polite" aria-atomic="true">
+          <div className="narration">
+            <b>
+              Issue 0{i + 1} / {h.world}
+            </b>
+            <h3>{issues[i][chapter]}</h3>
+            <p>{h.story[chapter]}</p>
+          </div>
+          <div className="illustration" aria-hidden="true">
+            <City i={i} sky={suitSkies[h.suits[variant][0]]} />
+            <Portrait i={i} variant={variant} />
+          </div>
+        </div>
+        <div className="pager">
+          <button
+            aria-label="Previous page"
+            disabled={!chapter}
+            onClick={() => readPage(chapter - 1)}
+          >
+            <ChevronLeft />
+          </button>
+          Page 0{chapter + 1} / 03
+          <button
+            aria-label="Next page"
+            disabled={chapter === 2}
+            onClick={() => readPage(chapter + 1)}
+          >
+            <ChevronRight />
+          </button>
+        </div>
       </article>
       <article className="paper">
         <h2>Inner circle</h2>
@@ -545,8 +621,8 @@ function Vault({
     s = h.suits[n];
   const [monochrome, setMonochrome] = useState(false);
   function choose(j: number, direct = false) {
-    set(j);
     const bonded = direct && j === 2 && (i === 0 || i === 3);
+    set(j);
     setMonochrome(bonded);
     if (bonded) discover(3);
   }
@@ -570,7 +646,6 @@ function Vault({
         >
           <City i={i} sky={suitSkies[s[0]]} />
           <Portrait key={"suit-" + n} i={i} variant={n} />
-          <span className="scan" key={n} />
         </div>
         <div>
           <b>
@@ -691,7 +766,7 @@ const tabs = [
   ["cover", "Cover Lab"],
 ] as const;
 function route() {
-  const custom = location.hash.match(/^#cover-([0-4])-([0-4])$/);
+  const custom = location.hash.match(/^#cover-([0-4])-([0-5])$/);
   if (custom && heroes[+custom[1]].suits[+custom[2]])
     return location.hash.slice(1);
   return (
@@ -735,9 +810,14 @@ export default function Page() {
             ) + "px"
           : "";
       }
+      const initial = !previous;
       previous = v;
-      setView(v);
-      if (!switchingHeroes) window.scrollTo(0, 0);
+      function renderPage() {
+        setView(v);
+        if (!switchingHeroes) window.scrollTo(0, 0);
+      }
+      if (initial || switchingHeroes) renderPage();
+      else turn("section", renderPage);
       if (v.startsWith("story")) {
         const seen = [...new Set([...read("btm-seen"), Number(v.at(-1))])];
         save("btm-seen", seen);
@@ -836,21 +916,6 @@ export default function Page() {
               </button>
             </div>
           </header>
-          <div key={"turn-" + kind} className="pageTurn" aria-hidden="true">
-            <div>
-              <strong>
-                {kind === "story"
-                  ? "THWIP!"
-                  : kind === "vault"
-                    ? "SNAP!"
-                    : kind === "cover"
-                      ? "INK!"
-                      : kind === "compare"
-                        ? "VS!"
-                        : "WHOOSH!"}
-              </strong>
-            </div>
-          </div>
           <main ref={main} key={kind === "vault" ? "vault" : view}>
             {kind === "home" ? (
               <div className="home">

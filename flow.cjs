@@ -31,8 +31,17 @@ const { chromium } = require("playwright"),
       await btn.focus();
       await p.keyboard.press("Enter");
       await p.locator(".story" + j).waitFor();
+      const next = p.getByLabel("Next page");
+      const prev = p.getByLabel("Previous page");
+      assert(await prev.isDisabled());
+      await next.click();
+      await p.locator(".pager").filter({ hasText: "02 / 03" }).waitFor();
+      await prev.click();
+      await p.locator(".pager").filter({ hasText: "01 / 03" }).waitFor();
       await p.getByText("Turning point").click();
       await p.getByText("Legacy", { exact: true }).click();
+      await p.locator(".pager").filter({ hasText: "03 / 03" }).waitFor();
+      assert(await next.isDisabled());
       await p.keyboard.press("Escape");
       await p.locator(".home").waitFor();
     }
@@ -65,6 +74,8 @@ const { chromium } = require("playwright"),
       .waitFor({ state: "detached", timeout: 4500 });
     assert.equal(await reduced.evaluate(() => document.body.scrollWidth), 768);
     console.log("reduced motion pass");
+    await p.goto("http://localhost:3000/#cover-2-5");
+    await p.locator(".lab").waitFor();
     console.log("stories, vault, compare, saved tracker pass");
   } finally {
     await b.close();
