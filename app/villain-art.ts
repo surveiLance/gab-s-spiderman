@@ -399,5 +399,114 @@ export const villainArt: Record<string, VillainImage[]> = {
       src: "/villains/yuri/kingpin-02.png",
       alt: "Wilson Fisk standing in a dark suit",
     },
+    {
+      src: "/villains/yuri/kingpin-03.jpg",
+      alt: "Wilson Fisk looking down in a purple striped tie",
+      frame: "Kingpin",
+    },
+  ],
+  "3:Tombstone": [
+    {
+      src: "/villains/yuri/tombstone-01.jpg",
+      alt: "Tombstone with Spider-Man hanging behind him",
+      frame: "Tombstone",
+    },
+    {
+      src: "/villains/yuri/tombstone-02.png",
+      alt: "Tombstone standing in a biker vest",
+    },
+    {
+      src: "/villains/yuri/tombstone-03.jpg",
+      alt: "Tombstone crouching in a workshop",
+      frame: "Tombstone",
+    },
+  ],
+  "3:Kraven the Hunter": [
+    {
+      src: "/villains/yuri/kraven-01.jpg",
+      alt: "Spider-Man and Miles battling Kraven and his hunters",
+      frame: "Kraven the Hunter",
+    },
+    {
+      src: "/villains/yuri/kraven-02.png",
+      alt: "Kraven the Hunter in his fur collar",
+    },
+    {
+      src: "/villains/yuri/kraven-03.jpg",
+      alt: "Kraven looking down, weapon in hand",
+      frame: "Kraven the Hunter",
+    },
+  ],
+  "3:Venom": [
+    {
+      src: "/villains/yuri/venom-01.jpg",
+      alt: "Venom holding Spider-Man in the air",
+      frame: "Venom",
+    },
+    {
+      src: "/villains/yuri/venom-02.png",
+      alt: "Venom crouched with claws out",
+    },
+    {
+      src: "/villains/yuri/venom-03.jpg",
+      alt: "Venom roaring",
+      frame: "Venom",
+    },
+  ],
+  "4:Kingpin": [
+    {
+      src: "/villains/miles/kingpin-01.jpg",
+      alt: "Miles and Spider-Gwen facing Kingpin",
+      frame: "Kingpin",
+    },
+    {
+      src: "/villains/miles/kingpin-02.png",
+      alt: "Kingpin in his black suit with a cane",
+    },
+    {
+      src: "/villains/miles/kingpin-03.jpg",
+      alt: "Kingpin smiling in the dark",
+      frame: "Kingpin",
+    },
+  ],
+  "4:Prowler": [
+    {
+      src: "/villains/miles/prowler-01.jpg",
+      alt: "The Prowler confronting Peter B. Parker",
+      frame: "Prowler",
+    },
+    {
+      src: "/villains/miles/prowler-02.png",
+      alt: "The Prowler lunging with his cape out",
+    },
+    {
+      src: "/villains/miles/prowler-03.jpg",
+      alt: "The Prowler raising a claw",
+      frame: "Prowler",
+    },
+  ],
+  "4:Doctor Octopus": [
+    {
+      src: "/villains/miles/olivia-octavius-01.jpg",
+      alt: "Olivia Octavius leaping with her tentacles",
+      frame: "Doctor Octopus",
+    },
+    {
+      src: "/villains/miles/olivia-octavius-02.png",
+      dark: true,
+      alt: "Olivia Octavius floating on four tentacles",
+    },
+    {
+      src: "/villains/miles/olivia-octavius-03.jpg",
+      alt: "Olivia Octavius adjusting her glove",
+      frame: "Doctor Octopus",
+    },
+  ],
+  "4:Tombstone": [
+    {
+      src: "/villains/miles/tombstone-01.jpg",
+      alt: "Spider-Man Noir swinging toward Tombstone",
+      frame: "Tombstone",
+    },
   ],
 };
