@@ -234,5 +234,62 @@ export const villainArt: Record<string, VillainImage[]> = {
       alt: "Doctor Octopus holding Spider-Man in his arms",
       frame: "Doctor Octopus",
     },
+    {
+      src: "/villains/tom/doctor-octopus-02.png",
+      alt: "Doctor Octopus ready to fight with his four arms",
+    },
+    {
+      src: "/villains/tom/doctor-octopus-03.jpg",
+      alt: "Otto Octavius smiling in his dark coat",
+      frame: "Doctor Octopus",
+    },
+  ],
+  "2:Electro": [
+    {
+      src: "/villains/tom/electro-01.jpg",
+      alt: "Spider-Man holding a device while Electro hovers behind",
+      frame: "Electro",
+    },
+    {
+      src: "/villains/tom/electro-02.png",
+      alt: "Electro in his harness with yellow lightning",
+    },
+    {
+      src: "/villains/tom/electro-03.jpg",
+      alt: "Max Dillon powered up with the arc reactor",
+      frame: "Electro",
+    },
+  ],
+  "2:Sandman": [
+    {
+      src: "/villains/tom/sandman-01.jpg",
+      alt: "A giant Sandman holding Spider-Man beside scaffolding",
+      frame: "Sandman",
+    },
+    {
+      src: "/villains/tom/sandman-02.png",
+      alt: "Flint Marko in his full sand body",
+    },
+    {
+      src: "/villains/tom/sandman-03.jpg",
+      alt: "Sandman sitting on a couch",
+      frame: "Sandman",
+    },
+  ],
+  "2:The Lizard": [
+    {
+      src: "/villains/tom/lizard-01.jpg",
+      alt: "The Lizard pinning Spider-Man on scaffolding",
+      frame: "The Lizard",
+    },
+    {
+      src: "/villains/tom/lizard-02.png",
+      alt: "The Lizard crouching with his mouth open",
+    },
+    {
+      src: "/villains/tom/lizard-03.jpg",
+      alt: "The Lizard grinning in a dark cell",
+      frame: "The Lizard",
+    },
   ],
 };
