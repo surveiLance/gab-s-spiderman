@@ -79,7 +79,7 @@ export function Files({ hero }: { hero: number }) {
               {art.map((image) => (
                 <figure
                   key={image.src}
-                  className={image.frame ? "comic-frame" : "cutout"}
+                  className={image.frame ? "comic-frame" : image.dark ? "cutout dark" : "cutout"}
                 >
                   <img src={image.src} alt={image.alt} />
                   {image.frame && <figcaption>{image.frame}</figcaption>}

@@ -1,7 +1,7 @@
 // Pictures shown in each villain's file, keyed by "versionIndex:alias".
 // Set `frame` to a caption for photos without a transparent background;
 // they get a comic-book frame. Transparent PNGs are shown as cutouts.
-type VillainImage = { src: string; alt: string; frame?: string };
+type VillainImage = { src: string; alt: string; frame?: string; dark?: boolean };
 
 export const villainArt: Record<string, VillainImage[]> = {
   "0:The Green Goblin": [
@@ -290,6 +290,114 @@ export const villainArt: Record<string, VillainImage[]> = {
       src: "/villains/tom/lizard-03.jpg",
       alt: "The Lizard grinning in a dark cell",
       frame: "The Lizard",
+    },
+  ],
+  "3:Mister Negative": [
+    {
+      src: "/villains/yuri/mister-negative-01.jpg",
+      alt: "Mister Negative fighting Spider-Man on a subway train",
+      frame: "Mister Negative",
+    },
+    {
+      src: "/villains/yuri/mister-negative-02.png",
+      dark: true, // white figure needs a dark backdrop
+      alt: "Mister Negative leaping with his dark sword",
+    },
+    {
+      src: "/villains/yuri/mister-negative-03.jpg",
+      alt: "Martin Li with glowing eyes beside an Inner Demon",
+      frame: "Mister Negative",
+    },
+  ],
+  "3:Electro": [
+    {
+      src: "/villains/yuri/electro-01.jpg",
+      alt: "Spider-Man punching Electro amid sparks",
+      frame: "Electro",
+    },
+    {
+      src: "/villains/yuri/electro-02.png",
+      alt: "Electro floating with lightning between his hands",
+    },
+    {
+      src: "/villains/yuri/electro-03.jpg",
+      alt: "Electro surrounded by yellow lightning",
+      frame: "Electro",
+    },
+  ],
+  "3:Vulture": [
+    {
+      src: "/villains/yuri/vulture-01.jpg",
+      alt: "Spider-Man kicking the Vulture in green light",
+      frame: "Vulture",
+    },
+    {
+      src: "/villains/yuri/vulture-02.png",
+      alt: "The Vulture swooping with wings spread",
+    },
+    {
+      src: "/villains/yuri/vulture-03.jpg",
+      alt: "The Vulture hovering over the city",
+      frame: "Vulture",
+    },
+  ],
+  "3:Rhino": [
+    {
+      src: "/villains/yuri/rhino-01.jpg",
+      alt: "Spider-Man facing the Rhino in a shipping yard",
+      frame: "Rhino",
+    },
+    {
+      src: "/villains/yuri/rhino-02.png",
+      alt: "The Rhino charging",
+    },
+    {
+      src: "/villains/yuri/rhino-03.jpg",
+      alt: "Close view of the armored Rhino",
+      frame: "Rhino",
+    },
+  ],
+  "3:Scorpion": [
+    {
+      src: "/villains/yuri/scorpion-01.jpg",
+      alt: "The Scorpion wrapping his tail around Spider-Man",
+      frame: "Scorpion",
+    },
+    {
+      src: "/villains/yuri/scorpion-02.png",
+      alt: "The Scorpion leaping with his tail raised",
+    },
+    {
+      src: "/villains/yuri/scorpion-03.jpg",
+      alt: "Close view of the Scorpion in his green armor",
+      frame: "Scorpion",
+    },
+  ],
+  "3:Doctor Octopus": [
+    {
+      src: "/villains/yuri/doctor-octopus-01.jpg",
+      alt: "Doctor Octopus fighting Spider-Man on a skyscraper",
+      frame: "Doctor Octopus",
+    },
+    {
+      src: "/villains/yuri/doctor-octopus-02.png",
+      alt: "Doctor Octopus with his four mechanical arms",
+    },
+    {
+      src: "/villains/yuri/doctor-octopus-03.jpg",
+      alt: "Close view of Otto Octavius in goggles",
+      frame: "Doctor Octopus",
+    },
+  ],
+  "3:Kingpin": [
+    {
+      src: "/villains/yuri/kingpin-01.jpg",
+      alt: "Kingpin grabbing Spider-Man",
+      frame: "Kingpin",
+    },
+    {
+      src: "/villains/yuri/kingpin-02.png",
+      alt: "Wilson Fisk standing in a dark suit",
     },
   ],
 };

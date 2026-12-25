@@ -2238,6 +2238,11 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
     color-mix(in srgb, var(--villain) 28%, var(--paper));
   border: 3px solid var(--ink);
 }
+.case-art .cutout.dark {
+  background:
+    radial-gradient(#fff3 1.2px, transparent 1.5px) 0 0/7px 7px,
+    #201e29;
+}
 .case-art .cutout img {
   object-fit: contain;
   filter: drop-shadow(4px 4px 0 #0006);
