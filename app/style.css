@@ -2207,6 +2207,64 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   text-shadow: none;
   letter-spacing: 0.02em;
 }
+.case-art {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.3fr;
+  gap: 14px;
+  padding: 14px 4% 4px;
+}
+.case-art figure {
+  position: relative;
+  height: clamp(200px, 22vw, 300px);
+  margin: 0;
+}
+.case-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.case-art .cutout {
+  background:
+    radial-gradient(#0004 1.2px, transparent 1.5px) 0 0/7px 7px,
+    color-mix(in srgb, var(--villain) 28%, var(--paper));
+  border: 3px solid var(--ink);
+}
+.case-art .cutout img {
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 0 #0006);
+}
+.case-art .comic-frame {
+  padding: 6px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 6px 6px var(--villain);
+  transform: rotate(1.2deg);
+}
+.case-art .comic-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: radial-gradient(#0005 1px, transparent 1.4px) 0 0/5px 5px;
+  mix-blend-mode: multiply;
+}
+.case-art .comic-frame img {
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  filter: contrast(1.15) saturate(1.3);
+}
+.case-art figcaption {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  z-index: 1;
+  padding: 4px 10px;
+  background: var(--acid);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font: 700 16px var(--cond);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 .case-sheet ul {
   padding: 0 4% 12px;
   list-style: none;
@@ -2310,6 +2368,17 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   }
   .case-sheet h3 span {
     display: block;
+  }
+  .case-art {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+  }
+  .case-art figure {
+    height: 190px;
+  }
+  .case-art .comic-frame {
+    grid-column: 1 / -1;
+    height: 230px;
   }
 }
 @media (max-width: 375px) {

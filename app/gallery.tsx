@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { fields, rogues, versions } from "./rogues";
 import { heroes } from "./data";
+import { villainArt } from "./villain-art";
 
 const icons = [Crosshair, Zap, Swords, Flag];
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -34,6 +35,7 @@ export function Files({ hero }: { hero: number }) {
   const [index, select] = useState(0);
   const list = rogues[hero];
   const [name, identity, ink, ...copy] = list[index];
+  const art = villainArt[`${hero}:${name}`];
   return (
     <div className="casebook" style={inkStyle(ink.hex)}>
       <div className="index-rail" role="group" aria-label="Villains">
@@ -72,6 +74,19 @@ export function Files({ hero }: { hero: number }) {
           <h3>
             {name} <span>({identity})</span>
           </h3>
+          {art && (
+            <div className="case-art">
+              {art.map((image) => (
+                <figure
+                  key={image.src}
+                  className={image.frame ? "comic-frame" : "cutout"}
+                >
+                  <img src={image.src} alt={image.alt} />
+                  {image.frame && <figcaption>{image.frame}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
           <ul>
             {fields.map((field, k) => {
               const Icon = icons[k];
