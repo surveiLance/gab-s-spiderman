@@ -126,5 +126,113 @@ export const villainArt: Record<string, VillainImage[]> = {
       src: "/villains/andrew/green-goblin-02.png",
       alt: "Harry Osborn's Green Goblin riding his glider",
     },
+    {
+      src: "/villains/andrew/green-goblin-03.jpg",
+      alt: "Close view of Harry Osborn as the Green Goblin, grinning",
+      frame: "Green Goblin",
+    },
+  ],
+  "1:Rhino": [
+    {
+      src: "/villains/andrew/rhino-01.jpg",
+      alt: "Spider-Man swinging past the charging Rhino amid explosions",
+      frame: "Rhino",
+    },
+    {
+      src: "/villains/andrew/rhino-02.png",
+      alt: "The Rhino armor charging",
+    },
+    {
+      src: "/villains/andrew/rhino-03.jpg",
+      alt: "The Rhino standing in a wrecked street",
+      frame: "Rhino",
+    },
+  ],
+  "2:Vulture": [
+    {
+      src: "/villains/tom/vulture-01.jpg",
+      alt: "Painting of the Vulture facing Spider-Man among flames",
+      frame: "Vulture",
+    },
+    {
+      src: "/villains/tom/vulture-02.png",
+      alt: "The Vulture with his wings spread",
+    },
+    {
+      src: "/villains/tom/vulture-03.jpg",
+      alt: "The masked Vulture with glowing green eyes",
+      frame: "Vulture",
+    },
+  ],
+  "2:Shocker": [
+    {
+      src: "/villains/tom/shocker-01.jpg",
+      alt: "A Shocker blasting Spider-Man beside a van",
+      frame: "Shocker",
+    },
+    {
+      src: "/villains/tom/shocker-02.png",
+      alt: "Herman Schultz raising the Shocker gauntlet",
+    },
+    {
+      src: "/villains/tom/shocker-03.jpg",
+      alt: "Both Shockers holding their weapons",
+      frame: "Shocker",
+    },
+  ],
+  "2:Thanos": [
+    {
+      src: "/villains/tom/thanos-01.jpg",
+      alt: "Spider-Man leaping at Thanos on Titan",
+      frame: "Thanos",
+    },
+    {
+      src: "/villains/tom/thanos-02.png",
+      alt: "Thanos wearing the Infinity Gauntlet",
+    },
+    {
+      src: "/villains/tom/thanos-03.jpg",
+      alt: "Close view of Thanos in gold armor",
+      frame: "Thanos",
+    },
+  ],
+  "2:Mysterio": [
+    {
+      src: "/villains/tom/mysterio-01.jpg",
+      alt: "Quentin Beck standing with Peter Parker",
+      frame: "Mysterio",
+    },
+    {
+      src: "/villains/tom/mysterio-02.png",
+      alt: "Mysterio in full costume with his globe helmet",
+    },
+    {
+      src: "/villains/tom/mysterio-03.jpg",
+      alt: "Mysterio casting green smoke",
+      frame: "Mysterio",
+    },
+  ],
+  "2:Green Goblin": [
+    {
+      src: "/villains/tom/green-goblin-01.jpg",
+      alt: "Peter Parker confronting Norman Osborn",
+      frame: "Green Goblin",
+    },
+    {
+      src: "/villains/tom/green-goblin-02.png",
+      alt: "The hooded Green Goblin riding his glider",
+    },
+    {
+      src: "/villains/tom/green-goblin-03.jpg",
+      alt: "The armored Green Goblin flying through smoke",
+      frame: "Green Goblin",
+    },
+  ],
+  "2:Doctor Octopus": [
+    {
+      src: "/villains/tom/doctor-octopus-01.jpg",
+      alt: "Doctor Octopus holding Spider-Man in his arms",
+      frame: "Doctor Octopus",
+    },
   ],
 };

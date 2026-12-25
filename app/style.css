@@ -2225,7 +2225,10 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
 .case-art > .comic-frame:first-child {
   grid-column: 1 / -1;
   height: auto;
-  aspect-ratio: 16 / 9;
+}
+/* Keep the whole scene: wide pictures are not cropped. */
+.case-art > .comic-frame:first-child img {
+  height: auto;
 }
 .case-art img {
   display: block;
