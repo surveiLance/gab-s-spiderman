@@ -508,5 +508,47 @@ export const villainArt: Record<string, VillainImage[]> = {
       alt: "Spider-Man Noir swinging toward Tombstone",
       frame: "Tombstone",
     },
+    {
+      src: "/villains/miles/tombstone-02.png",
+      alt: "Tombstone in a grey suit holding two pistols",
+    },
+    {
+      src: "/villains/miles/tombstone-03.jpg",
+      alt: "Tombstone scowling in a ballroom",
+      frame: "Tombstone",
+    },
+  ],
+  "4:The Spot": [
+    {
+      src: "/villains/miles/the-spot-01.jpg",
+      alt: "Miles kicking into one of the Spot's portals",
+      frame: "The Spot",
+    },
+    {
+      src: "/villains/miles/the-spot-02.png",
+      dark: true,
+      alt: "The Spot holding a portal in his hand",
+    },
+    {
+      src: "/villains/miles/the-spot-03.jpg",
+      alt: "The Spot transformed, wild with energy",
+      frame: "The Spot",
+    },
+  ],
+  "4:Spider-Man 2099": [
+    {
+      src: "/villains/miles/spider-man-2099-01.jpg",
+      alt: "Spider-Man 2099 lunging at Miles",
+      frame: "Spider-Man 2099",
+    },
+    {
+      src: "/villains/miles/spider-man-2099-02.png",
+      alt: "Spider-Man 2099 swinging with claws out",
+    },
+    {
+      src: "/villains/miles/spider-man-2099-03.jpg",
+      alt: "Spider-Man 2099 glaring in red light",
+      frame: "Spider-Man 2099",
+    },
   ],
 };
