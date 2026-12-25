@@ -258,6 +258,9 @@ h2,
   left: -23%;
   height: 110%;
   top: -5%;
+}
+/* Mouse parallax only on story scenes: repainting five cities made the lobby stutter. */
+.scene .city {
   transform: translate(var(--x, 0px), var(--y, 0px));
 }
 .panel .portrait {
@@ -359,7 +362,6 @@ h2,
 .fx {
   background: radial-gradient(circle, var(--accent) 1px, transparent 2px) 0
     0/87px 73px;
-  animation: dust 16s linear infinite;
 }
 .selected .fx {
   box-shadow: inset 0 0 66px var(--accent);
@@ -388,11 +390,6 @@ h2,
   }
   40% {
     background-color: #fff5;
-  }
-}
-@keyframes dust {
-  to {
-    background-position: 87px -146px;
   }
 }
 @keyframes pop {

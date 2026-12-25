@@ -833,6 +833,8 @@ export default function Page() {
     <MotionConfig reducedMotion="user">
       <div
         onPointerMove={(e) => {
+          // The lobby has no parallax; skip restyling the whole page there.
+          if (view === "home") return;
           e.currentTarget.style.setProperty(
             "--x",
             (e.clientX / innerWidth - 0.5) * 18 + "px",
