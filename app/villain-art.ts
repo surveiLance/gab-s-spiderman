@@ -6,8 +6,9 @@ type VillainImage = { src: string; alt: string; frame?: string };
 export const villainArt: Record<string, VillainImage[]> = {
   "0:The Green Goblin": [
     {
-      src: "/villains/tobey/green-goblin-01.png",
-      alt: "The Green Goblin crouching in his armor",
+      src: "/villains/tobey/green-goblin-01.jpg",
+      alt: "The Green Goblin gripping Spider-Man's masked head",
+      frame: "The Green Goblin",
     },
     {
       src: "/villains/tobey/green-goblin-02.png",

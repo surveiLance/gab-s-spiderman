@@ -2218,6 +2218,15 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   height: clamp(200px, 22vw, 300px);
   margin: 0;
 }
+/* A framed scene in first place gets the whole top row. */
+.case-art:has(> .comic-frame:first-child) {
+  grid-template-columns: 0.8fr 1.3fr;
+}
+.case-art > .comic-frame:first-child {
+  grid-column: 1 / -1;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
 .case-art img {
   display: block;
   width: 100%;
@@ -2369,8 +2378,9 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   .case-sheet h3 span {
     display: block;
   }
-  .case-art {
-    grid-template-columns: 1.4fr 1fr;
+  .case-art,
+  .case-art:has(> .comic-frame:first-child) {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
   .case-art figure {
