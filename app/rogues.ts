@@ -205,7 +205,7 @@ export const rogues: Rogue[][] = [
     [
       "Electro",
       "Max Dillon",
-      { hex: "#00E5FF", name: "Arc Lightning Cyan" },
+      { hex: "#FFE000", name: "High-Voltage Yellow" },
       "Max Dillon can ride electrical currents and send bolts across a city block. He wants to shed his physical body entirely, and Otto offers to help him become pure energy.",
       "In Marvel’s Spider-Man (2018), Electro greets Peter at the Raft during a coordinated prison break. His attack draws Peter through the prison and onto the roof, where the rest of Otto’s team closes in.",
       "At the power station, Max fires across the yard while Vulture dives at Peter from above. Peter swings between the towers, webs Max to interrupt his attacks and destroys the transformers that feed him.",
@@ -241,7 +241,7 @@ export const rogues: Rogue[][] = [
     [
       "Doctor Octopus",
       "Otto Octavius",
-      { hex: "#E6B800", name: "Neural Interface Yellow" },
+      { hex: "#B3202A", name: "Neural Overload Red" },
       "Otto Octavius is Peter’s mentor and research partner in a struggling prosthetics laboratory. As a degenerative illness threatens his mobility, Otto builds four mechanical limbs whose neural interface also erodes his inhibitions.",
       "Marvel’s Spider-Man (2018) first shows Peter helping Otto after a prosthetic demonstration goes wrong. Norman cuts off the lab’s funding, and Otto pushes ahead despite Peter’s warnings. At the Raft, he reveals himself as the leader of the Sinister Six.",
       "Otto releases Devil’s Breath and later takes the antiserum from the hidden lab. Wearing armor built to withstand the tentacles, Peter battles him across the roof and down the glass face of Oscorp Tower.",
@@ -264,15 +264,6 @@ export const rogues: Rogue[][] = [
       "During Mary Jane’s investigation in Marvel’s Spider-Man (2018), she sneaks through Lincoln’s garage and sees him shrug off a knife attack. Equipment recovered from the shop gives Peter a lead on the gang’s deliveries.",
       "Peter tracks a shipment, analyzes the drug and brings a counteragent to the garage. He must fight through Lincoln’s bikers and dodge the sweep of a burning chain to get close enough to use it.",
       "The counteragent leaves Lincoln vulnerable long enough for Peter to finish the fight. Peter leaves him for the police, but the effect is temporary and Lincoln looks forward to another round.",
-    ],
-    [
-      "Tinkerer",
-      "Phin Mason",
-      { hex: "#7B2CBF", name: "Programmable Matter Violet" },
-      "Phin Mason is a gifted engineer and Miles Morales’ childhood friend in the Insomniac universe. She arms the Underground with programmable matter that shifts from a blade to a shield in an instant, determined to expose the company responsible for her brother’s death.",
-      "In Marvel’s Spider-Man: Miles Morales (2020), Phin reconnects with Miles over a holiday dinner in Harlem. Miles later sees the Tinkerer unmasked during a raid on a Roxxon convoy. Her brother Rick died trying to shut down the company’s dangerous Nuform project.",
-      "Miles chases Phin through the city and reveals his identity when she corners him. At Roxxon Plaza, he dodges her transforming weapons and uses bioelectric attacks to break through her defenses as the reactor approaches overload.",
-      "Phin realizes too late that Roxxon changed the reactor and that the blast will destroy Harlem. Miles absorbs the energy, but he cannot hold it. Phin carries him high above the rooftops and sacrifices herself so he can release it safely.",
     ],
     [
       "Kraven the Hunter",

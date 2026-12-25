@@ -162,12 +162,6 @@
 * **FIGHT SCENE/S:** Peter tracks a shipment, analyzes the drug and brings a counteragent to the garage. He must fight through Lincoln’s bikers and dodge the sweep of a burning chain to get close enough to use it.
 * **DEFEAT:** The counteragent leaves Lincoln vulnerable long enough for Peter to finish the fight. Peter leaves him for the police, but the effect is temporary and Lincoln looks forward to another round.
 
-### Tinkerer (Phin Mason)
-* **INTRO:** Phin Mason is a gifted engineer and Miles Morales’ childhood friend in the Insomniac universe. She arms the Underground with programmable matter that shifts from a blade to a shield in an instant, determined to expose the company responsible for her brother’s death.
-* **FIRST APPEARANCE:** In Marvel’s Spider-Man: Miles Morales (2020), Phin reconnects with Miles over a holiday dinner in Harlem. Miles later sees the Tinkerer unmasked during a raid on a Roxxon convoy. Her brother Rick died trying to shut down the company’s dangerous Nuform project.
-* **FIGHT SCENE/S:** Miles chases Phin through the city and reveals his identity when she corners him. At Roxxon Plaza, he dodges her transforming weapons and uses bioelectric attacks to break through her defenses as the reactor approaches overload.
-* **DEFEAT:** Phin realizes too late that Roxxon changed the reactor and that the blast will destroy Harlem. Miles absorbs the energy, but he cannot hold it. Phin carries him high above the rooftops and sacrifices herself so he can release it safely.
-
 ### Kraven the Hunter (Sergei Kravinoff)
 * **INTRO:** Sergei Kravinoff leads an army of hunters equipped with cloaking devices, mechanical beasts and enough firepower to seize a city block. Dying of cancer, he wants a final opponent capable of killing him on his own terms.
 * **FIRST APPEARANCE:** Marvel’s Spider-Man 2 (2023) introduces Kraven in a jungle where a challenger fails to satisfy his appetite for danger. A map of New York’s superpowered residents draws him to the city, where his hunters begin collecting prisoners for him to fight.
