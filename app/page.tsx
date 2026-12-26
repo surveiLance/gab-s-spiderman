@@ -28,6 +28,7 @@ import { Portrait, Spider, City } from "./art";
 import { heroes, categories } from "./data";
 import { CoverLab } from "./cover";
 import { Gallery, Files } from "./gallery";
+import { newcomers as add, StandIn } from "./newcomers";
 import { Verdict } from "./verdict";
 
 const css = (i: number) =>
@@ -292,11 +293,11 @@ function Web() {
     </svg>
   );
 }
-// Lobby categories; add new Spider-People to the matching list.
+// Lobby categories, oldest first. A number is a hero with its own pages.
 const groups = [
-  ["Live Action", [0, 1, 2]],
-  ["Video Games", [3]],
-  ["Animation", [4]],
+  ["Live Action", [add.hammond, add.takuya, 0, 1, 2, add.noir]],
+  ["Video Games", [add.ultimateGame, add.webOfShadows, add.shattered, 3, add.insomniacMiles]],
+  ["Animation", [add.unlimited, add.newSeries, add.spectacular, add.ultimateShow, add.marvels, 4, add.friendly]],
 ] as const;
 function Panels({ go }: { go: (v: string) => void }) {
   const [active, set] = useState(-1);
@@ -312,11 +313,26 @@ function Panels({ go }: { go: (v: string) => void }) {
         <div
           key={name}
           className="group"
-          style={{ "--count": ids.length } as CSSProperties}
-        >
+          >
           <h2>{name}</h2>
           <div className="row">
             {ids.map((i) => {
+              if (typeof i !== "number")
+                return (
+                  <div
+                    key={i.name + i.year}
+                    className={"panel soon " + (active < 0 ? "" : "dim")}
+                    style={{ "--accent": i.color } as CSSProperties}
+                  >
+                    <StandIn hero={i} />
+                    <span className="number">{i.year}</span>
+                    <span className="caption">
+                      <strong>{i.name}</strong>
+                      <span className="actor">{i.note}</span>
+                      <small>Coming soon</small>
+                    </span>
+                  </div>
+                );
               const h = heroes[i];
               return (
               <button
@@ -341,7 +357,7 @@ function Panels({ go }: { go: (v: string) => void }) {
                 <City i={i} />
                 <Portrait i={i} />
                 <span className="fx" />
-                <span className="number">0{i + 1}</span>
+                <span className="number">{h.year}</span>
                 <span className="caption">
                   <strong>{h.title}</strong>
                   <span className="actor">{label(i)}</span>
