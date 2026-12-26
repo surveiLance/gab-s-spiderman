@@ -41,6 +41,7 @@ const secrets = [
   "We are Venom • Symbiote bonded",
   "Multiverse complete • All five explored",
 ];
+// The title card: a web spins out and catches the site's name. No characters.
 function Intro({ close }: { close: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
@@ -54,218 +55,86 @@ function Intro({ close }: { close: () => void }) {
         return;
       }
       const full = "polygon(0% 0%,100% 0%,100% 100%,0% 100%)";
-      t.from(".sky", { opacity: 0, duration: 0.78 }, 0)
+      t.from(".sky", { opacity: 0, duration: 0.7 }, 0)
+        .from(".sky .city", { yPercent: 30, duration: 1.4, stagger: 0.15 }, 0)
         .from(
-          ".sky .city",
-          { yPercent: 28, scale: 1.4, duration: 1.9, stagger: 0.18 },
-          0,
+          ".spin path",
+          { strokeDashoffset: 1, duration: 0.8, stagger: 0.05 },
+          0.3,
         )
-        .set(".print0", { visibility: "visible" }, 0.38)
-        .fromTo(
-          ".print0 .flight",
-          { rotation: 92 },
-          { rotation: -4, duration: 1.04, ease: "power2.out" },
-          0.38,
-        )
-        .to(
-          ".print0 .flight",
-          { rotation: -18, duration: 0.77, ease: "power1.in" },
-          1.42,
-        )
+        .set(".introTitle", { opacity: 1 }, 1.5)
         .from(
-          ".print0 .credit",
-          { xPercent: -130, duration: 0.35, ease: "power4.out" },
-          0.85,
-        )
-        .fromTo(
-          ".frame",
-          { clipPath: "polygon(100% 0%,100% 0%,100% 100%,130% 100%)" },
-          { clipPath: full, duration: 0.45 },
-          1.82,
-        )
-        .set(".print1", { visibility: "visible" }, 1.94)
-        .fromTo(
-          ".print1 .flight",
-          { rotation: -95 },
-          { rotation: 6, duration: 0.99, ease: "power2.out" },
-          1.94,
-        )
-        .to(
-          ".print1 .flight",
-          { rotation: 20, duration: 0.58, ease: "power1.in" },
-          2.93,
-        )
-        .from(".print1 .credit", { xPercent: 130, duration: 0.32 }, 2.16)
-        .from(
-          ".crack path",
-          { strokeDashoffset: 1, duration: 0.32, stagger: 0.05 },
-          2.9,
-        )
-        .from(".fracture", { opacity: 0, duration: 0.1 }, 3.22)
-        .from(
-          ".split",
-          { yPercent: (j) => (j ? 110 : -110), stagger: 0.14, duration: 0.34 },
-          3.28,
-        )
-        .set(".print2", { visibility: "visible" }, 3.62)
-        .set(".print3", { visibility: "visible" }, 3.76)
-        .from(
-          ".twins .flight",
+          ".word span",
           {
-            xPercent: (j) => (j ? 56 : -56),
-            yPercent: 21,
-            rotation: (j) => (j ? 15 : -15),
+            scale: 3,
+            opacity: 0,
             stagger: 0.14,
-            duration: 0.53,
-            ease: "power3.out",
+            duration: 0.35,
+            ease: "back.out(1.4)",
           },
-          3.62,
+          1.5,
         )
+        .from(".motto", { y: 30, opacity: 0, duration: 0.4 }, 2.2)
         .from(
-          ".twins .credit",
-          { scale: 2, opacity: 0, duration: 0.23, stagger: 0.12 },
-          3.62,
-        )
-        .fromTo(
-          ".portal",
-          { scale: 0, rotation: 0 },
-          { scale: 4, rotation: 90, duration: 0.72, ease: "power3.in" },
-          4.53,
-        )
-        .set(".fall", { visibility: "visible" }, 5.19)
-        .fromTo(
-          ".fall .city",
-          { rotation: 0, scale: 3 },
-          { rotation: 180, scale: 1.25, duration: 1.65, ease: "power2.inOut" },
-          5.19,
-        )
-        .set(".print4", { visibility: "visible" }, 5.22)
-        .fromTo(
-          ".print4 .flight",
-          { rotation: 168, yPercent: -95, scale: 0.6 },
-          {
-            rotation: 184,
-            yPercent: 0,
-            scale: 1,
-            duration: 1.01,
-            ease: "power2.out",
-          },
-          5.22,
-        )
-        .to(
-          ".print4 .flight",
-          {
-            rotation: 198,
-            yPercent: 70,
-            scale: 1.46,
-            duration: 0.96,
-            ease: "power2.in",
-          },
-          6.23,
-        )
-        .from(
-          ".print4 .credit",
-          { yPercent: 140, opacity: 0, duration: 0.28 },
-          5.78,
-        )
-        .from(
-          ".shards i",
-          { y: "120vh", duration: 1.12, stagger: 0.025, ease: "power2.out" },
-          5.52,
-        )
-        .from(".burst i", { scaleY: 0, stagger: 0.06, duration: 0.36 }, 6.83)
-        .set(".introTitle", { opacity: 1 }, 7.25)
-        .from(
-          ".introTitle span",
-          { scale: 3, opacity: 0, stagger: 0.12, duration: 0.34 },
-          7.25,
+          ".realms em",
+          { scale: 0, opacity: 0, stagger: 0.22, duration: 0.3 },
+          2.7,
         )
         .fromTo(
           ref.current,
           { clipPath: full },
-          { clipPath: "polygon(0% 0%,100% 0%,100% 0%,0% 0%)", duration: 0.47 },
-          8.1,
+          { clipPath: "polygon(0% 0%,100% 0%,100% 0%,0% 0%)", duration: 0.5 },
+          4.6,
         );
     }, ref);
     return () => ctx.revert();
   }, [close]);
-  function print(i: number) {
-    return (
-      <div className={"print print" + i} style={css(i)}>
-        <div className="flight">
-          <Portrait i={i} />
-        </div>
-        <div className="credit">
-          <small>
-            {label(i)} • {heroes[i].year}
-          </small>
-          {i === 4 ? "Leap of faith" : heroes[i].title}
-        </div>
-      </div>
-    );
-  }
+  const spokes = Array.from({ length: 12 }, (_, j) => (j * Math.PI) / 6);
+  const at = (a: number, r: number) =>
+    (Math.cos(a) * r).toFixed(1) + " " + (Math.sin(a) * r).toFixed(1);
   return (
     <div className="intro" ref={ref}>
       <div className="sky">
         <City i={0} />
-        <City i={0} />
-      </div>
-      {print(0)}
-      <div className="frame">
-        <City i={1} />
-      </div>
-      {print(1)}
-      <svg className="crack" viewBox="0 0 100 50">
-        {[
-          "M0 40L38 21 26 32 67 14 53 25 100 7",
-          "M62 0L55 19 58 25 42 50",
-          "M0 12L20 24 14 15 49 25 75 32 69 27 100 45",
-        ].map((d) => (
-          <path
-            key={d}
-            stroke="white"
-            fill="none"
-            pathLength="1"
-            strokeDasharray="1"
-            d={d}
-          />
-        ))}
-      </svg>
-      <div className="fracture" />
-      {[2, 3].map((i) => (
-        <div key={i} className={"split s" + i}>
-          <City i={i} />
-        </div>
-      ))}
-      <div className="twins">
-        {print(2)}
-        {print(3)}
-      </div>
-      <div className="portal" />
-      <div className="fall">
         <City i={4} />
       </div>
-      {print(4)}
-      <div className="shards">
-        {Array.from({ length: 20 }, (_, j) => (
-          <i
-            key={j}
-            style={{
-              left: ((j * 43) % 100) + "%",
-              top: ((j * 23) % 100) + "%",
-              rotate: j * 19 + "deg",
-            }}
-          />
+      <svg
+        className="spin"
+        viewBox="-100 -100 200 200"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+      >
+        {[
+          ...spokes.map((a) => "M0 0L" + at(a, 145)),
+          ...[18, 34, 54, 80, 112].map(
+            (r) =>
+              "M" +
+              at(0, r) +
+              spokes
+                .map(
+                  (a) =>
+                    "Q" +
+                    at(a + Math.PI / 12, r * 0.82) +
+                    " " +
+                    at(a + Math.PI / 6, r),
+                )
+                .join(""),
+          ),
+        ].map((d) => (
+          <path key={d} d={d} pathLength="1" strokeDasharray="1" />
         ))}
-      </div>
-      <div className="burst">
-        {heroes.map((h, i) => (
-          <i key={i} style={css(i)} />
-        ))}
-      </div>
+      </svg>
       <div className="introTitle">
-        <span>TH</span>
-        <span>WIP</span>
+        <div className="word">
+          <span>TH</span>
+          <span>WIP</span>
+        </div>
+        <p className="motto">Every web leads somewhere.</p>
+        <p className="realms">
+          <em>Live Action</em>
+          <em>Video Games</em>
+          <em>Animation</em>
+        </p>
       </div>
       <button className="skip" onClick={close}>
         Skip intro <FastForward size={16} />
@@ -843,8 +712,8 @@ export default function Page() {
       change();
       update(read("btm-found"));
       try {
-        show(route() === "home" && !sessionStorage.getItem("btm-intro-v3"));
-        if (route() === "home") sessionStorage.setItem("btm-intro-v3", "1");
+        show(route() === "home" && !sessionStorage.getItem("btm-intro-v4"));
+        if (route() === "home") sessionStorage.setItem("btm-intro-v4", "1");
       } catch {
         show(false);
       }

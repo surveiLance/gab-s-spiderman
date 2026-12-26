@@ -2473,3 +2473,51 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
     left: -3%;
   }
 }
+
+/* Title card */
+.spin {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ffffff70;
+  stroke-width: 0.35;
+}
+.introTitle {
+  flex-direction: column;
+  gap: 2vh;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #07050ae0 20%, transparent 65%);
+}
+.introTitle .word span {
+  display: inline-block;
+  line-height: 1;
+}
+.motto,
+.realms {
+  font: 700 clamp(15px, 2.2vw, 28px) var(--cond);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 2px 3px #000;
+}
+.realms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(12px, 1.3vw, 18px);
+}
+.realms em {
+  font-style: normal;
+  color: #08070b;
+  text-shadow: none;
+  padding: 6px 14px;
+  transform: skew(-8deg);
+  background: var(--red);
+}
+.realms em:nth-child(2) {
+  background: #ffda30;
+}
+.realms em:nth-child(3) {
+  background: #17ecf6;
+}

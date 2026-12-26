@@ -1,5 +1,6 @@
 // Lobby boxes that don't have their own pages yet.
 // To use a real picture, set `image` to a file in /public; it replaces the stand-in.
+// `name` is the nickname on the box, `note` the actor or voice actor.
 export type Newcomer = {
   name: string;
   note: string;
@@ -10,19 +11,19 @@ export type Newcomer = {
 };
 
 export const newcomers = {
-  hammond: { name: "Nicholas Hammond", note: "The Amazing Spider-Man", year: 1977, color: "#e8a13a", prop: "scarf" },
-  takuya: { name: "Takuya Yamashiro", note: "Toei’s Spider-Man", year: 1978, color: "#3beb72", prop: "helmet" },
-  noir: { name: "Spider-Noir", note: "Live-action series", year: 2026, color: "#b9bcc6", prop: "hat" },
-  ultimateGame: { name: "Ultimate Spider-Man", note: "The video game", year: 2005, color: "#4da2ff", prop: "goggles" },
-  webOfShadows: { name: "Web of Shadows", note: "Video game", year: 2008, color: "#9371ce", prop: "hood" },
-  shattered: { name: "Shattered Dimensions", note: "Video game", year: 2010, color: "#17ecf6", prop: "antenna" },
-  insomniacMiles: { name: "Miles Morales", note: "Insomniac Games", year: 2020, color: "#ff4358", prop: "hood" },
-  unlimited: { name: "Spider-Man Unlimited", note: "Animated series", year: 1999, color: "#ff7a2f", prop: "antenna" },
-  newSeries: { name: "The New Animated Series", note: "Animated series", year: 2003, color: "#348bff", prop: "goggles" },
-  spectacular: { name: "The Spectacular Spider-Man", note: "Animated series", year: 2008, color: "#ffda30", prop: "scarf" },
-  ultimateShow: { name: "Ultimate Spider-Man", note: "Animated series", year: 2012, color: "#ff3544", prop: "helmet" },
-  marvels: { name: "Marvel’s Spider-Man", note: "Animated series", year: 2017, color: "#6f8cff", prop: "hood" },
-  friendly: { name: "Your Friendly Neighborhood Spider-Man", note: "Animated series", year: 2025, color: "#ffef9e", prop: "goggles" },
+  hammond: { name: "The Pioneer", note: "Nicholas Hammond", year: 1977, color: "#e8a13a", prop: "scarf" },
+  takuya: { name: "The Emissary", note: "Shinji Tōdō", year: 1978, color: "#3beb72", prop: "helmet" },
+  noir: { name: "The Shadow", note: "Nicolas Cage", year: 2026, color: "#b9bcc6", prop: "hat" },
+  ultimateGame: { name: "The Prodigy", note: "Sean Marquette", year: 2005, color: "#4da2ff", prop: "goggles" },
+  webOfShadows: { name: "The Tempted", note: "Mike Vaughn", year: 2008, color: "#9371ce", prop: "hood" },
+  shattered: { name: "The Fractured", note: "Four Voices", year: 2010, color: "#17ecf6", prop: "antenna" },
+  insomniacMiles: { name: "The Successor", note: "Nadji Jeter", year: 2020, color: "#ff4358", prop: "hood" },
+  unlimited: { name: "The Castaway", note: "Rino Romano", year: 1999, color: "#ff7a2f", prop: "antenna" },
+  newSeries: { name: "The Sophomore", note: "Neil Patrick Harris", year: 2003, color: "#348bff", prop: "goggles" },
+  spectacular: { name: "The Showstopper", note: "Josh Keaton", year: 2008, color: "#ffda30", prop: "scarf" },
+  ultimateShow: { name: "The Trainee", note: "Drake Bell", year: 2012, color: "#ff3544", prop: "helmet" },
+  marvels: { name: "The Whiz Kid", note: "Robbie Daymond", year: 2017, color: "#6f8cff", prop: "hood" },
+  friendly: { name: "The Neighbor", note: "Hudson Thames", year: 2025, color: "#ffef9e", prop: "goggles" },
 } satisfies Record<string, Newcomer>;
 
 const ink = "#09080c";
