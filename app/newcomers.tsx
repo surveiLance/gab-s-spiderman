@@ -22,6 +22,7 @@ export const newcomers = {
   webOfShadows: { name: "The Tempted", note: "Mike Vaughn", year: 2008, color: "#9371ce", image: art("web-of-shadows") },
   shattered: { name: "The Fractured", note: "Four Voices", year: 2010, color: "#17ecf6", image: art("shattered"), focus: "45% 50%", href: "fractured" },
   insomniacMiles: { name: "The Successor", note: "Nadji Jeter", year: 2020, color: "#ff4358", image: art("insomniac-miles"), focus: "66% 40%" },
+  classic: { name: "The Classic", note: "Christopher Daniel Barnes", year: 1995, color: "#ffc928", image: art("animated-1995"), focus: "66% 40%" },
   unlimited: { name: "The Castaway", note: "Rino Romano", year: 1999, color: "#ff7a2f", image: art("unlimited"), focus: "40% 50%" },
   newSeries: { name: "The Sophomore", note: "Neil Patrick Harris", year: 2003, color: "#348bff", image: art("new-series") },
   spectacular: { name: "The Showstopper", note: "Josh Keaton", year: 2008, color: "#ffda30", image: art("spectacular"), cutout: true },

@@ -167,7 +167,7 @@ function Web() {
 const groups = [
   ["Live Action", [add.hammond, add.takuya, 0, 1, 2, add.noir]],
   ["Video Games", [add.ultimateGame, add.webOfShadows, add.shattered, 3, add.insomniacMiles]],
-  ["Animation", [add.unlimited, add.newSeries, add.spectacular, add.ultimateShow, add.marvels, 4, add.friendly]],
+  ["Animation", [add.classic, add.unlimited, add.newSeries, add.spectacular, add.ultimateShow, add.marvels, 4, add.friendly]],
 ] as const;
 function Panels({ go }: { go: (v: string) => void }) {
   const [active, set] = useState(-1);
