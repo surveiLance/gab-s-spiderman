@@ -31,7 +31,7 @@ function getPortraits() {
   return files;
 }
 export const metadata = {
-  title: "THWIP • Five universes. Five stories. One legacy.",
+  title: "THWIP",
   description: "An unofficial interactive Spider-Man fan anthology.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

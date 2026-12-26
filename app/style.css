@@ -220,6 +220,35 @@ h2,
   transform: rotate(-1.1deg);
   margin: 0 -5%;
 }
+.group {
+  flex: var(--count) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: flex-grow 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.group + .group {
+  border-left: 4px solid #f7efde;
+  transform-origin: center;
+}
+.group:has(.selected) {
+  flex-grow: calc(var(--count) + 0.72);
+}
+.group h2 {
+  font: 700 clamp(13px, 1.3vw, 20px) var(--cond);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  padding: 7px 4px;
+  background: #f7efde;
+  color: #09080c;
+}
+.row {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
 .panel {
   flex: 1;
   position: relative;
@@ -270,10 +299,10 @@ h2,
   top: 42%;
   transform: skew(8deg) translateY(-42%);
 }
-.panel:first-child .portrait {
+.panel.p0 .portrait {
   left: -20%;
 }
-.panel:last-child .portrait {
+.panel.p4 .portrait {
   left: -34%;
 }
 .panel:after {
@@ -295,7 +324,7 @@ h2,
   box-shadow: 3px 3px #080810;
   transform: rotate(-5deg);
 }
-.panel:first-child .number {
+.panel.p0 .number {
   left: 24%;
 }
 .caption {
@@ -367,8 +396,8 @@ h2,
   box-shadow: inset 0 0 66px var(--accent);
   animation: flash 0.6s;
 }
-.selected:nth-child(2) .fx,
-.selected:nth-child(5) .fx {
+.selected.p1 .fx,
+.selected.p4 .fx {
   background: repeating-conic-gradient(
     from 20deg,
     transparent 0 12deg,
@@ -377,10 +406,10 @@ h2,
   );
   mask-image: radial-gradient(transparent 45%, black);
 }
-.selected:nth-child(3) .fx {
+.selected.p2 .fx {
   background: repeating-linear-gradient(transparent 0 4px, #fff2 5px);
 }
-.selected:nth-child(4) .fx {
+.selected.p3 .fx {
   outline: 3px dashed white;
   outline-offset: -16px;
 }
@@ -524,16 +553,16 @@ footer {
   width: 142%;
   left: -21%;
 }
-.panel:first-child .portrait {
+.panel.p0 .portrait {
   left: -6%;
 }
-.panel:last-child .portrait {
+.panel.p4 .portrait {
   left: -29%;
 }
-.panel:first-child .caption {
+.panel.p0 .caption {
   left: 17%;
 }
-.panel:last-child .caption {
+.panel.p4 .caption {
   left: -5%;
 }
 .panel.selected .portrait {
@@ -541,16 +570,16 @@ footer {
   left: -13%;
   top: 28%;
 }
-.panel:first-child.selected .portrait {
+.panel.p0.selected .portrait {
   left: 0;
 }
-.panel:last-child.selected .portrait {
+.panel.p4.selected .portrait {
   left: -22%;
 }
-.panel:first-child.selected .caption {
+.panel.p0.selected .caption {
   left: 10%;
 }
-.panel:last-child.selected .caption {
+.panel.p4.selected .caption {
   left: -5%;
 }
 .panel.selected .extra {
@@ -783,13 +812,16 @@ dialog::backdrop {
   .panel.selected {
     flex: 2.25;
   }
+  .group:has(.selected) {
+    flex-grow: calc(var(--count) + 1.25);
+  }
   .extra small {
     font-size: 12px;
   }
-  .panel:first-child .caption {
+  .panel.p0 .caption {
     left: 22%;
   }
-  .panel:first-child.selected .caption {
+  .panel.p0.selected .caption {
     left: 12%;
   }
 }
@@ -862,6 +894,17 @@ dialog::backdrop {
     transform: rotate(-2deg);
     flex: auto;
   }
+  .group,
+  .group:has(.selected) {
+    flex: none;
+  }
+  .group + .group {
+    border-left: 0;
+  }
+  .row {
+    flex-direction: column;
+    gap: 4px;
+  }
   .panel,
   .panel.selected {
     flex: none;
@@ -879,17 +922,17 @@ dialog::backdrop {
     max-height: none;
   }
   .panel .portrait,
-  .panel:first-child .portrait,
-  .panel:last-child .portrait,
+  .panel.p0 .portrait,
+  .panel.p4 .portrait,
   .panel.selected .portrait,
-  .panel:first-child.selected .portrait,
-  .panel:last-child.selected .portrait {
+  .panel.p0.selected .portrait,
+  .panel.p4.selected .portrait {
     width: min(67%, 340px);
     top: 52%;
     left: -8%;
     transform: translateY(-32%);
   }
-  .panel:nth-child(even) .portrait {
+  .panel:is(.p1, .p3) .portrait {
     left: auto;
     right: -8%;
   }
@@ -901,21 +944,21 @@ dialog::backdrop {
   .panel.selected:after {
     background: linear-gradient(90deg, transparent 24%, #07050afa 66%);
   }
-  .panel:nth-child(even):after {
+  .panel:is(.p1, .p3):after {
     transform: scaleX(-1);
   }
   .panel .caption,
-  .panel:first-child .caption,
-  .panel:last-child .caption,
-  .panel:first-child.selected .caption,
-  .panel:last-child.selected .caption {
+  .panel.p0 .caption,
+  .panel.p4 .caption,
+  .panel.p0.selected .caption,
+  .panel.p4.selected .caption {
     left: 39%;
     width: 61%;
     top: 50%;
     bottom: auto;
     transform: translateY(-50%);
   }
-  .panel:nth-child(even) .caption {
+  .panel:is(.p1, .p3) .caption {
     left: 0;
   }
   .caption strong,
@@ -927,12 +970,12 @@ dialog::backdrop {
     margin-top: 5px;
   }
   .number,
-  .panel:first-child .number {
+  .panel.p0 .number {
     left: 4%;
     font-size: 16px;
     top: 10%;
   }
-  .panel:nth-child(even) .number {
+  .panel:is(.p1, .p3) .number {
     right: 4%;
     left: auto;
   }
@@ -1005,10 +1048,10 @@ dialog::backdrop {
   }
 }
 @media (min-width: 801px) {
-  .panel.dim:first-child .caption {
+  .panel.dim.p0 .caption {
     left: 23%;
   }
-  .panel:first-child .portrait {
+  .panel.p0 .portrait {
     left: -2%;
   }
   .panel.selected .portrait {
@@ -1016,10 +1059,10 @@ dialog::backdrop {
     left: 50%;
     translate: -50%;
   }
-  .panel:first-child.selected .portrait {
+  .panel.p0.selected .portrait {
     left: 59%;
   }
-  .panel:last-child.selected .portrait {
+  .panel.p4.selected .portrait {
     left: 43%;
   }
 }
@@ -1028,12 +1071,12 @@ dialog::backdrop {
     width: min(85%, 360px);
     left: -17%;
   }
-  .panel.selected:nth-child(even) .portrait {
+  .panel.selected:is(.p1, .p3) .portrait {
     right: -17%;
     left: auto;
   }
-  .panel.selected:first-child .portrait,
-  .panel.selected:last-child .portrait {
+  .panel.selected.p0 .portrait,
+  .panel.selected.p4 .portrait {
     left: -17%;
   }
 }
@@ -1530,10 +1573,10 @@ dialog::backdrop {
     left: -16%;
     top: 41%;
   }
-  .panel:first-child .printed {
+  .panel.p0 .printed {
     left: -5%;
   }
-  .panel:last-child .printed {
+  .panel.p4 .printed {
     left: -26%;
   }
   .panel.selected .printed {
@@ -1541,10 +1584,10 @@ dialog::backdrop {
     top: 32%;
     left: 50%;
   }
-  .panel:first-child.selected .printed {
+  .panel.p0.selected .printed {
     left: 58%;
   }
-  .panel:last-child.selected .printed {
+  .panel.p4.selected .printed {
     left: 44%;
   }
 }

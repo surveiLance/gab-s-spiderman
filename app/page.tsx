@@ -292,6 +292,12 @@ function Web() {
     </svg>
   );
 }
+// Lobby categories; add new Spider-People to the matching list.
+const groups = [
+  ["Live Action", [0, 1, 2]],
+  ["Video Games", [3]],
+  ["Animation", [4]],
+] as const;
 function Panels({ go }: { go: (v: string) => void }) {
   const [active, set] = useState(-1);
   return (
@@ -302,45 +308,60 @@ function Panels({ go }: { go: (v: string) => void }) {
         if (!e.currentTarget.contains(e.relatedTarget)) set(-1);
       }}
     >
-      {heroes.map((h, i) => (
-        <button
-          key={i}
-          style={css(i)}
-          className={
-            "panel " + (active === i ? "selected" : active < 0 ? "" : "dim")
-          }
-          onPointerMove={(e) => {
-            if (e.pointerType === "mouse" && active !== i) set(i);
-          }}
-          onFocus={(e) => {
-            if (e.target.matches(":focus-visible")) set(i);
-          }}
-          onClick={(e) => {
-            if (e.detail && matchMedia("(hover:none)").matches && active !== i)
-              set(i);
-            else go("story-" + i);
-          }}
+      {groups.map(([name, ids]) => (
+        <div
+          key={name}
+          className="group"
+          style={{ "--count": ids.length } as CSSProperties}
         >
-          <City i={i} />
-          <Portrait i={i} />
-          <span className="fx" />
-          <span className="number">0{i + 1}</span>
-          <span className="caption">
-            <strong>{h.title}</strong>
-            <span className="actor">{label(i)}</span>
-            <span className="extra">
-              <span>
-                {i >= 3 ? "Voiced by " + h.name + " • " : ""}
-                {h.year} / {h.world}
-              </span>
-              <span>{h.stats[9]}</span>
-              <small>{h.fact}</small>
-              <em>
-                Explore universe <ArrowUpRight size={18} />
-              </em>
-            </span>
-          </span>
-        </button>
+          <h2>{name}</h2>
+          <div className="row">
+            {ids.map((i) => {
+              const h = heroes[i];
+              return (
+              <button
+                key={i}
+                style={css(i)}
+                className={
+                  `panel p${i} ` +
+                  (active === i ? "selected" : active < 0 ? "" : "dim")
+                }
+                onPointerMove={(e) => {
+                  if (e.pointerType === "mouse" && active !== i) set(i);
+                }}
+                onFocus={(e) => {
+                  if (e.target.matches(":focus-visible")) set(i);
+                }}
+                onClick={(e) => {
+                  if (e.detail && matchMedia("(hover:none)").matches && active !== i)
+                    set(i);
+                  else go("story-" + i);
+                }}
+              >
+                <City i={i} />
+                <Portrait i={i} />
+                <span className="fx" />
+                <span className="number">0{i + 1}</span>
+                <span className="caption">
+                  <strong>{h.title}</strong>
+                  <span className="actor">{label(i)}</span>
+                  <span className="extra">
+                    <span>
+                      {i >= 3 ? "Voiced by " + h.name + " • " : ""}
+                      {h.year} / {h.world}
+                    </span>
+                    <span>{h.stats[9]}</span>
+                    <small>{h.fact}</small>
+                    <em>
+                      Explore universe <ArrowUpRight size={18} />
+                    </em>
+                  </span>
+                </span>
+              </button>
+              );
+            })}
+          </div>
+        </div>
       ))}
     </div>
   );
@@ -897,9 +918,6 @@ export default function Page() {
                   <h1>
                     TH<em>WIP</em>
                   </h1>
-                  <p>
-                    Five universes. Five stories. <strong>One legacy.</strong>
-                  </p>
                 </div>
                 <Panels go={go} />
                 <div className="hint">
