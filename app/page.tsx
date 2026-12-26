@@ -28,7 +28,8 @@ import { Portrait, Spider, City } from "./art";
 import { heroes, categories } from "./data";
 import { CoverLab } from "./cover";
 import { Gallery, Files } from "./gallery";
-import { newcomers as add, StandIn } from "./newcomers";
+import { newcomers as add, type Newcomer } from "./newcomers";
+import { Fractured } from "./fractured";
 import { Verdict } from "./verdict";
 
 const css = (i: number) =>
@@ -186,22 +187,38 @@ function Panels({ go }: { go: (v: string) => void }) {
           <h2>{name}</h2>
           <div className="row">
             {ids.map((i) => {
-              if (typeof i !== "number")
+              if (typeof i !== "number") {
+                const n: Newcomer = i;
+                const Box = n.href ? "button" : "div";
                 return (
-                  <div
-                    key={i.name + i.year}
-                    className={"panel soon " + (active < 0 ? "" : "dim")}
-                    style={{ "--accent": i.color } as CSSProperties}
+                  <Box
+                    key={n.name + n.year}
+                    className={
+                      "panel soon " +
+                      (n.mono ? "mono " : "") +
+                      (active < 0 ? "" : "dim")
+                    }
+                    style={{ "--accent": n.color } as CSSProperties}
+                    onClick={n.href ? () => go(n.href!) : undefined}
                   >
-                    <StandIn hero={i} />
-                    <span className="number">{i.year}</span>
+                    <img
+                      className={n.cutout ? "doodle" : "photo"}
+                      src={n.image}
+                      alt=""
+                      loading="lazy"
+                      style={{ objectPosition: n.focus }}
+                    />
+                    <span className="number">{n.year}</span>
                     <span className="caption">
-                      <strong>{i.name}</strong>
-                      <span className="actor">{i.note}</span>
-                      <small>Coming soon</small>
+                      <strong>{n.name}</strong>
+                      <span className="actor">{n.note}</span>
+                      <small>
+                        {n.href ? "Choose your Spider ↗" : "Coming soon"}
+                      </small>
                     </span>
-                  </div>
+                  </Box>
                 );
+              }
               const h = heroes[i];
               return (
               <button
@@ -650,7 +667,9 @@ function route() {
   return (
     location.hash
       .slice(1)
-      .match(/^(story-[0-4]|vault-[0-4]|villains|clash|cover)$/)?.[0] || "home"
+      .match(
+        /^(story-[0-4]|vault-[0-4]|fractured(-[0-3])?|villains|clash|cover)$/,
+      )?.[0] || "home"
   );
 }
 export default function Page() {
@@ -674,8 +693,9 @@ export default function Page() {
     let previous = "";
     function change() {
       const v = route();
-      const switchingHeroes =
-        previous.startsWith("vault-") && v.startsWith("vault-");
+      const switchingHeroes = ["vault-", "fractured"].some(
+        (p) => previous.startsWith(p) && v.startsWith(p),
+      );
       // Keep enough space below the viewport if the next biography is shorter.
       if (main.current) {
         main.current.style.minHeight = switchingHeroes
@@ -794,7 +814,10 @@ export default function Page() {
               </button>
             </div>
           </header>
-          <main ref={main} key={kind === "vault" ? "vault" : view}>
+          <main
+            ref={main}
+            key={kind === "vault" || kind === "fractured" ? kind : view}
+          >
             {kind === "home" ? (
               <div className="home">
                 <div className="mast">
@@ -821,6 +844,11 @@ export default function Page() {
                   <Story i={i} go={go} discover={discover} />
                 ) : kind === "vault" ? (
                   <Vault key={i} i={i} go={go} discover={discover} />
+                ) : kind === "fractured" ? (
+                  <Fractured
+                    pick={key === undefined ? undefined : i}
+                    go={go}
+                  />
                 ) : kind === "villains" ? (
                   <Gallery />
                 ) : kind === "cover" ? (
