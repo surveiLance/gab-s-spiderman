@@ -202,12 +202,18 @@ function Panels({ go }: { go: (v: string) => void }) {
                     onClick={n.href ? () => go(n.href!) : undefined}
                   >
                     <City i={3} sky={n.color} />
-                    <img
-                      className="figure"
-                      src={n.image}
-                      alt=""
-                      loading="lazy"
-                    />
+                    {n.bust ? (
+                      <svg className="portrait printed bust" viewBox="0 0 400 700" aria-hidden>
+                        <image href={n.image} x="-200" width="800" height="800" />
+                      </svg>
+                    ) : (
+                      <img
+                        className="figure"
+                        src={n.image}
+                        alt=""
+                        loading="lazy"
+                      />
+                    )}
                     <span className="fx" />
                     <span className="number">{n.year}</span>
                     <span className="caption">
