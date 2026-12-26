@@ -201,13 +201,14 @@ function Panels({ go }: { go: (v: string) => void }) {
                     style={{ "--accent": n.color } as CSSProperties}
                     onClick={n.href ? () => go(n.href!) : undefined}
                   >
+                    <City i={3} sky={n.color} />
                     <img
-                      className={n.cutout ? "doodle" : "photo"}
+                      className="figure"
                       src={n.image}
                       alt=""
                       loading="lazy"
-                      style={{ objectPosition: n.focus }}
                     />
+                    <span className="fx" />
                     <span className="number">{n.year}</span>
                     <span className="caption">
                       <strong>{n.name}</strong>

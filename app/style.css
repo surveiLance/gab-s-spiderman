@@ -2522,17 +2522,20 @@ html[data-turn="chapter"]::view-transition-group(sheet) {
   background: #17ecf6;
 }
 
-/* Pictures on the new lobby boxes */
-.photo {
+/* Cut-out figures over the comic city, printed slightly off register */
+.figure {
   position: absolute;
-  top: -3%;
-  left: -20%;
-  width: 140%;
+  object-fit: contain;
   max-width: none;
-  height: 106%;
-  object-fit: cover;
-  transform: skew(8deg);
   pointer-events: none;
+  filter: drop-shadow(-3px 0 0 #18e4f0) drop-shadow(3px 1px 0 #ff2a55);
+}
+.panel .figure {
+  top: 9%;
+  left: -28%;
+  width: 156%;
+  height: 68%;
+  transform: skew(8deg);
 }
 button.soon {
   border: 0;
@@ -2549,21 +2552,13 @@ button.soon:hover {
 .soon.mono.dim {
   filter: grayscale(1) brightness(0.46);
 }
-.soon .doodle {
-  top: 4%;
-  height: 70%;
-}
 @media (max-width: 800px) {
-  .photo {
+  .panel .figure {
+    top: 4%;
     left: 0;
-    top: 0;
-    width: 48%;
-    height: 100%;
+    width: 46%;
+    height: 92%;
     transform: none;
-  }
-  .soon .doodle {
-    top: 3%;
-    height: 94%;
   }
 }
 
@@ -2593,10 +2588,11 @@ button.soon:hover {
   translate: 0 -8px;
   border-color: var(--accent);
 }
-.shards-grid img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.shards-grid .figure {
+  top: 4%;
+  left: 3%;
+  width: 94%;
+  height: 74%;
 }
 .shards-grid strong {
   position: absolute;
@@ -2616,10 +2612,18 @@ button.soon:hover {
   padding-top: 26px;
   animation: pop 0.32s both;
 }
-.dossier img {
-  width: 100%;
-  max-height: 560px;
-  object-fit: contain;
+.stage {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  border: 4px solid #f7efde;
+  box-shadow: 8px 8px var(--accent);
+}
+.stage .figure {
+  top: 3%;
+  left: 3%;
+  width: 94%;
+  height: 94%;
 }
 .dossier h2 {
   font-size: clamp(30px, 3.4vw, 56px);
@@ -2642,11 +2646,11 @@ button.soon:hover {
   .dossier {
     grid-template-columns: 1fr;
   }
-}
-@media (min-width: 801px) {
-  .soon .doodle {
-    left: -18%;
-    width: 136%;
-    max-width: none;
+  .stage {
+    height: 320px;
   }
+}
+.panel.soon .figure {
+  -webkit-mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(#000 86%, transparent);
 }
